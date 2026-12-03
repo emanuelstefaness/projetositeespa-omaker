@@ -1,48 +1,45 @@
 import * as T from 'three';
-import {BENCH,FACTORY} from './journey';
+import {RoundedBoxGeometry} from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import {FACTORY} from './journey';
+import {mix,smooth} from './timeline';
+import {BRAND} from './art-direction';
 
-/** Static spatial anchors make the camera's travel and scale perceptible. */
+/** Only tools and surfaces that participate in the process remain. */
 export function buildEnvironments(world:T.Group,sheet:T.Group){
- const steel=new T.MeshStandardMaterial({color:0x73818b,metalness:.58,roughness:.48});
- const pale=new T.MeshStandardMaterial({color:0xd8d9d4,roughness:.83});
- const navy=new T.MeshStandardMaterial({color:0x163c58,roughness:.66,metalness:.25});
- const red=new T.MeshStandardMaterial({color:0x991426,roughness:.6});
- function box(parent:T.Group,w:number,h:number,d:number,x:number,y:number,z:number,mat:T.Material){const mesh=new T.Mesh(new T.BoxGeometry(w,h,d),mat);mesh.position.set(x,y,z);parent.add(mesh);return mesh;}
- // Drafting tools live on the same horizontal work surface as the paper.
- box(sheet,.48,4.2,.045,2.85,0,.04,steel);
+ const steel=new T.MeshStandardMaterial({color:0x9ca9ad,metalness:.8,roughness:.3});
+ const navy=new T.MeshStandardMaterial({color:0x063a70,roughness:.45,metalness:.25});
+ const lime=new T.MeshStandardMaterial({color:0xa1f01f,roughness:.5});
+ function box(parent:T.Group,w:number,h:number,d:number,x:number,y:number,z:number,mat:T.Material){const mesh=new T.Mesh(new RoundedBoxGeometry(w,h,d,2,Math.min(.045,w*.2,h*.2,d*.2)),mat);mesh.position.set(x,y,z);mesh.castShadow=true;mesh.receiveShadow=true;parent.add(mesh);return mesh;}
+ // A pencil and a precision ruler establish the scale of the drawing.
+ box(sheet,.32,3.7,.04,2.8,-.15,.04,steel);
  const ticks:T.Vector3[]=[];
- for(let i=0;i<42;i++){const y=-2.05+i*.1;ticks.push(new T.Vector3(2.65,y,.069),new T.Vector3(2.65+(i%5===0?.25:.13),y,.069));}
- sheet.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(ticks),new T.LineBasicMaterial({color:0x152b39})));
- const pencil=new T.Group();pencil.position.set(-2.85,.1,.08);pencil.rotation.z=-.28;sheet.add(pencil);
- const body=new T.Mesh(new T.CylinderGeometry(.052,.052,2.5,6),red);pencil.add(body);
- const tip=new T.Mesh(new T.ConeGeometry(.052,.23,6),new T.MeshStandardMaterial({color:0xbfa589}));tip.position.y=1.365;pencil.add(tip);
- const lead=new T.Mesh(new T.ConeGeometry(.018,.08,6),navy);lead.position.y=1.51;pencil.add(lead);
- const caliper=new T.Group();caliper.position.set(3.2,-1.9,.08);caliper.rotation.z=-.7;sheet.add(caliper);
- box(caliper,.1,1.8,.07,0,0,0,steel);box(caliper,.6,.12,.1,-.2,.5,0,steel);box(caliper,.6,.12,.1,-.2,-.2,0,steel);
- for(const x of [-3.5,3.5])for(const y of [-2.4,2.4])box(sheet,.14,.14,2.4,x,y,-1.4,steel);
- const benchFloor=new T.Mesh(new T.PlaneGeometry(13,11),pale);benchFloor.rotation.x=-Math.PI/2;benchFloor.position.copy(BENCH).add(new T.Vector3(0,-2.65,0));world.add(benchFloor);
- const benchGrid=new T.GridHelper(13,26,0x718088,0xb4bdbd);benchGrid.position.copy(benchFloor.position).y+=.005;world.add(benchGrid);
- // Thresholds are real objects. Their different depths create natural parallax.
- const frameLine=new T.LineBasicMaterial({color:0x6d7e88,transparent:true,opacity:.32});
- for(const [x,y,z,angle] of [[5,1,-3,-.6],[8,1,-6,-.65],[17,1,-14,-.65],[21,1,-20,-.5]]){
-  const g=new T.EdgesGeometry(new T.BoxGeometry(7,6,.20));const frame=new T.LineSegments(g,frameLine);frame.position.set(x,y,z);frame.rotation.y=angle;world.add(frame);
- }
+ for(let i=0;i<37;i++){const y=-1.95+i*.1;ticks.push(new T.Vector3(2.65,y,.068),new T.Vector3(2.65+(i%5===0?.20:.10),y,.068));}
+ sheet.add(new T.LineSegments(new T.BufferGeometry().setFromPoints(ticks),new T.LineBasicMaterial({color:0x063a70})));
+ const pencil=new T.Group();pencil.position.set(-2.8,.1,.08);pencil.rotation.z=-.28;sheet.add(pencil);
+ pencil.add(new T.Mesh(new T.CylinderGeometry(.045,.045,2.5,6),lime));
+ const tip=new T.Mesh(new T.ConeGeometry(.045,.23,8),new T.MeshStandardMaterial({color:0xc9b59c,roughness:.8}));tip.position.y=1.365;pencil.add(tip);
+ const lead=new T.Mesh(new T.ConeGeometry(.014,.07,8),navy);lead.position.y=1.5;pencil.add(lead);
+
  const lab=new T.Group();lab.position.copy(FACTORY);world.add(lab);
- box(lab,13,.18,14,0,-.38,0,pale);
- const labGrid=new T.GridHelper(12,24,0x61707b,0xb0b8b8);labGrid.position.y=-.28;lab.add(labGrid);
- box(lab,4.8,.25,4.2,0,-.15,0,navy);
- box(lab,4.3,.06,3.8,0,.008,0,steel);
- // The gantry is discovered during the approach, not introduced by an opacity cut.
- box(lab,.15,4.8,.18,-2.3,2.25,-1.65,steel);box(lab,.15,4.8,.18,2.3,2.25,-1.65,steel);
- box(lab,4.8,.18,.2,0,4.55,-1.65,navy);
- box(lab,.15,.18,3.5,-2.3,4.55,0,steel);box(lab,.15,.18,3.5,2.3,4.55,0,steel);
- // Rear storage and structural uprights provide a far plane behind the prototype.
- box(lab,10,.12,1.2,0,1.4,-5,steel);box(lab,10,.12,1.2,0,3.3,-5,steel);
- for(const x of [-4.8,0,4.8])box(lab,.10,6,.12,x,2,-5.4,steel);
- for(let i=0;i<5;i++)box(lab,.8,.65,.7,-3.8+i*1.7,1.78,-5,i%2===0?pale:navy);
- const spool=new T.Group();spool.position.set(-3.5,.7,-1);lab.add(spool);
- for(const z of [-.28,.28]){const disc=new T.Mesh(new T.CylinderGeometry(.65,.65,.06,40),navy);disc.rotation.x=Math.PI/2;disc.position.z=z;spool.add(disc);}
- const filament=new T.Mesh(new T.CylinderGeometry(.48,.48,.5,40),red);filament.rotation.x=Math.PI/2;spool.add(filament);
- const wall=new T.Mesh(new T.PlaneGeometry(17,8),new T.MeshStandardMaterial({color:0xdfe3df,roughness:.9}));wall.position.set(0,3,-6.2);lab.add(wall);
- return {lab,frameLine};
+ const floorMat=new T.MeshStandardMaterial({color:0xe7eae3,roughness:.76});
+ const floor=new T.Mesh(new T.CircleGeometry(80,96),floorMat);floor.rotation.x=-Math.PI/2;floor.position.y=-.30;floor.receiveShadow=true;lab.add(floor);
+ const bed=box(lab,3.8,.22,3.4,0,-.15,0,navy);
+ const buildPlate=box(lab,3.5,.04,3.1,0,-.015,0,steel);
+ const machine=new T.Group();lab.add(machine);
+ for(const x of [-2.1,2.1]){
+  box(machine,.11,4.7,.15,x,2.2,-1.7,steel);
+  box(machine,.14,.14,3.3,x,4.5,-.1,navy);
+ }
+ box(machine,4.4,.17,.20,0,4.5,-1.7,navy);
+ const spool=new T.Group();spool.position.set(-3,.5,-1.7);machine.add(spool);
+ for(const z of [-.23,.23]){const disc=new T.Mesh(new T.CylinderGeometry(.5,.5,.055,40),navy);disc.rotation.x=Math.PI/2;disc.position.z=z;spool.add(disc);}
+ const filament=new T.Mesh(new T.CylinderGeometry(.39,.39,.44,40),lime);filament.rotation.x=Math.PI/2;spool.add(filament);
+ const baseFloor=new T.Color(0xe7eae3),blue=new T.Color(BRAND.blue);
+ return {lab,bed,update(p:number){
+  const emergence=smooth(p,.70,.76),finish=smooth(p,.91,.97);
+  bed.scale.setScalar(mix(.001,1,emergence));buildPlate.scale.copy(bed.scale);
+  floor.scale.setScalar(mix(.001,1,emergence));
+  machine.scale.y=mix(.001,1,smooth(p,.69,.78));machine.position.z=-11*finish;machine.position.y=-8*finish;lab.visible=p>=.70;
+  floorMat.color.copy(baseFloor).lerp(blue,finish);
+ }};
 }

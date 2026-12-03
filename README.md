@@ -1,6 +1,6 @@
-# Espaço Maker — uma viagem do imaginário à realidade
+# Espaço Maker — do mundo das ideias ao mundo real
 
-Prova de conceito funcional em React, TypeScript e Three.js. Uma câmera atravessa um mundo com três ambientes fisicamente separados: a mente, a bancada de criação e o espaço de fabricação. O único relógio da narrativa é o progresso da rolagem.
+Experiência de abertura em React, TypeScript e Three.js. Uma câmera acompanha a mesma ideia: nasce dentro de uma escultura, encontra o papel, torna-se desenho, ganha volume, passa por testes e se materializa em um protótipo. A tipografia pontua essa transformação. Todo movimento deriva da rolagem.
 
 ## Executar
 
@@ -12,58 +12,78 @@ npm run dev -- --port 5173
 ```
 
 - Experiência: http://127.0.0.1:5173/
-- Painel de prototipagem: http://127.0.0.1:5173/?debug=1
-- Acesso direto a um ponto: http://127.0.0.1:5173/?debug=1&p=0.59
-- Build: `npm run build`
+- Controles de prototipagem: http://127.0.0.1:5173/?debug=1
+- Acesso a um trecho: http://127.0.0.1:5173/?debug=1&p=0.635
+- Build de produção: `npm run build`
 - Prévia do build: `npm run preview`
 
-O servidor iniciado durante a entrega usa a porta 5173. Se ele já estiver em execução, basta abrir o endereço.
+Para abrir em outro computador da mesma rede, execute `npm run dev -- --host 0.0.0.0 --port 5173` e acesse `http://IP-LOCAL-DO-COMPUTADOR:5173/`. O Windows precisa permitir a conexão do Node na rede privada.
 
-## Percurso
+## Narrativa
 
-| Progresso | Ação |
-| --- | --- |
-| 0–12% | Aproximação da escultura; partículas se organizam dentro da cabeça. |
-| 12–28% | A câmera acompanha as partículas em uma spline tridimensional. |
-| 28–40% | Descoberta da bancada e mergulho até a folha. |
-| 40–52% | Partículas convergem para os traços; construção progressiva do desenho. |
-| 52–67% | Os mesmos vértices ganham profundidade; o modelo se ergue e a câmera orbita parcialmente. |
-| 67–79% | Componentes se afastam; câmera e protótipo viajam até a fabricação, com passagem próxima à abertura da garra. |
-| 79–92% | Aproximação da região de fabricação, materialização por altura e afastamento para revelar o conjunto. |
-| 92–100% | Demonstração da articulação, apresentação final e assinatura. |
+| Progresso | Momento | Frase principal |
+| --- | --- | --- |
+| 0–10% | Imaginação | Tudo o que existe um dia foi apenas uma ideia. |
+| 10–22% | Movimento | Mas ideias não transformam o mundo enquanto permanecem na cabeça. |
+| 22–32% | Concepção | Para transformar o mundo, primeiro é preciso dar forma ao pensamento. |
+| 32–44% | Desenho | É no primeiro traço que a imaginação começa a se tornar projeto. |
+| 44–58% | Dimensão | O que era pensamento agora ocupa espaço. |
+| 58–72% | Experimentação | Experimentar. Testar. Aprender. Transformar. |
+| 72–88% | Materialização | Tecnologia para transformar possibilidades em realidade. |
+| 88–95% | Realidade | O que antes existia apenas na sua imaginação… Agora você pode tocar. |
+| 95–100% | Espaço Maker | Entre imaginar e realizar, existe um espaço. |
 
-O protótipo M–01 é uma garra articulada conceitual, criada proceduralmente para esta demonstração. Não representa um projeto efetivamente fabricado pelo Cilla Tech Park nem um arquivo pronto para fabricação.
+A assinatura final apresenta **ESPAÇO MAKER — Aqui, ideias ganham vida.** O protótipo M–01 é uma garra articulada conceitual, criada para esta experiência; não representa um projeto efetivamente fabricado pelo Cilla Tech Park nem um arquivo pronto para fabricação.
+
+## Direção visual
+
+Azul `#063A70`, verde-limão `#A1F01F` e branco. Os códigos principais foram extraídos do SVG oficial do Cilla Tech Park. Há versões do mesmo desenho com letras claras para o fundo azul e monocromática azul para o fundo verde. Arquivo de origem: https://odoo.ctp.org.br/web/image/website/1/logo/Cilla%20Tech%20Park?unique=95335b0
+
+Manrope nos títulos e DM Sans nos textos de apoio, com arquivos locais e licenças SIL OFL em `public/fonts/`. Nenhum modelo, fonte, imagem ou vídeo é solicitado a serviços externos durante a experiência.
+
+A abertura usa os dois modelos GLB fornecidos pelo usuário: cabeça translúcida de perfil e cérebro anatômico formado por 24.192 partículas em desktop. A malha da cabeça recebe duas subdivisões Loop para suavizar o contorno original de baixa resolução, normais suaves, bordas Fresnel e desaparecimento gradual do pescoço. O cérebro recebe apenas escala uniforme e posicionamento. Créditos e adaptações: `public/models/ATTRIBUTION.md`. O produto usa cantos arredondados, materiais distintos, detalhes mecânicos e sulcos de camada. Apenas os instrumentos e as superfícies relacionados ao processo permanecem no percurso. A fabricação é uma representação visual por recorte de altura, não uma simulação de impressão fisicamente correta.
 
 ## Ajustar a experiência
 
-- `src/timeline.ts`: oito momentos, duração, suavização e keyframes da câmera (posição, direção do olhar, campo de visão e inclinação).
-- `src/journey.ts`: splines, acompanhamento das partículas e distribuição determinística nos contornos do produto.
-- `src/scene.ts`: cabeça, garra, desenho, extrusão, montagem, recorte de fabricação e iluminação.
-- `src/head.ts`: escultura com perfis independentes para rosto e nuca, contornos suaves e detalhes de orelha e olho.
-- `src/environments.ts`: bancada, instrumentos, planos espaciais e contexto de fabricação.
-- `src/App.tsx`: progresso global, painel de laboratório e alternativa com movimento reduzido.
-- `src/style.css`: tipografia e interface discreta.
+- `src/timeline.ts`: nove capítulos, parâmetros e trajetória principal da câmera.
+- `src/scroll-motion.ts`: percurso físico dos capítulos e amortecimento adaptativo de mouse/trackpad.
+- `src/art-direction.ts`: paleta, ritmo de cor, janelas de leitura e mapeamento entre o tempo editorial e a coreografia espacial.
+- `src/Narrative.tsx`: frases, composições e submomentos de experimentação e assinatura.
+- `src/journey.ts`: splines e partículas determinísticas que convergem para os contornos do produto.
+- `src/scene.ts`: desenho progressivo, extrusão, testes da articulação, fabricação, materiais, luz e enquadramentos.
+- `src/head.ts`: material translúcido da cabeça real, contorno Fresnel e transparência do pescoço.
+- `src/anatomy.ts`: carregamento dos GLBs, transformações, alinhamento e amostragem determinística da superfície cerebral.
+- `src/subdivide.ts`: refinamento da conectividade do modelo fornecido para suavizar o contorno.
+- `src/environments.ts`: instrumentos e superfícies que aparecem durante o processo.
+- `src/App.tsx`: rolagem nativa, progresso e controles de prototipagem.
+- `src/style.css`: tipografia, composições e interface discreta.
 
-O painel permite saltar entre os oito momentos, mover o progresso manualmente, reiniciar, alterar a extensão da rolagem, a suavização e o ponto de conclusão da fabricação. Os valores são locais à sessão e não são gravados no código.
+A extensão padrão é **1400vh**. Cada frase usa aproximadamente 15% do intervalo para entrar, 70% para leitura e 15% para sair. A primeira já está visível ao abrir; a assinatura permanece no final. O painel permite alterar duração, suavização, progresso e término da fabricação. Os ajustes valem para a sessão.
 
-Não há scroll hijacking, reprodução automática, física aleatória ou movimento orientado por tempo independente. Ao parar de rolar, a suavização termina e a renderização entra em repouso. Cada estado pode ser reconstruído diretamente a partir de `p`, inclusive em saltos para trás.
+O capítulo Movimento ocupa metade da distância física anterior (6% do percurso, mantendo 10–22% no progresso editorial). As mesmas partículas se juntam, expandem e se fundem em verde; depois se recolhem e seguem até o papel. Não existe uma máscara circular nessa passagem.
 
-## Direção visual e marca
+A roda do mouse e o trackpad recebem amortecimento adaptativo dentro da experiência: movimentos suaves são acompanhados, rajadas fortes têm velocidade limitada nos intervalos de leitura. O avanço pendente é curto, descartado ao inverter a direção e encerrado em até 550 ms sem novo gesto. Barra de rolagem, teclado, links diretos e controles de capítulo continuam permitindo navegação direta. A opção de suavização zero no painel desativa esse amortecimento para inspeção.
 
-O logotipo local foi obtido do site oficial: https://www.ctp.org.br/ (asset servido por https://odoo.ctp.org.br/web/image/website/1/logo/Cilla%20Tech%20Park?unique=95335b0).
+Não há reprodução automática da narrativa. A posição real do documento continua sendo a referência, a suavização converge para ela e o renderizador entra em repouso. Saltos e movimentos para trás recompõem o estado a partir do progresso.
 
-O arquivo oficial consultado contém azul `#063A70` e verde `#A1F01F`. Como o briefing solicita vermelho, a prova de conceito usa `#B62637` como destaque editorial provisório, sem apresentá-lo como um código institucional confirmado. O logotipo original foi preservado; nos trechos escuros, recebe tratamento monocromático.
+## Escopo
 
-Fontes: Manrope para títulos e DM Sans para leitura. Os arquivos estão hospedados no próprio projeto; licenças SIL OFL em `public/fonts/`. A experiência não depende de imagens, vídeos, modelos ou fontes carregados de serviços externos em tempo de execução.
-
-## Escopo e acessibilidade
-
-Esta iteração prioriza desktop, conforme solicitado. A estrutura responsiva existente foi mantida; o acabamento de celular fica para uma etapa posterior. `prefers-reduced-motion` apresenta o produto final estático e uma narrativa textual com os oito momentos. Há alternativa vetorial para falha de WebGL, foco visível e opção de pular a experiência.
-
-Os materiais, instrumentos e ambientes são procedurais e provisórios. A fabricação usa um plano de recorte progressivo e sulcos de camada como representação visual; não é uma simulação de percurso real de impressão. A única seção seguinte é a transição reservada ao futuro site institucional.
+Esta rodada prioriza exclusivamente a abertura em desktop. Acabamento de celular e revisão das alternativas de acessibilidade ficam para uma etapa posterior, conforme orientação do usuário. A estrutura existente dessas alternativas foi mantida. A seção seguinte é somente uma transição provisória para futuros conteúdos institucionais.
 
 ## Verificação
 
-`journey-qa.mjs` executa a inspeção com Chromium/Playwright: estados da câmera e partículas, reversão, repouso, controles e movimento reduzido. Capturas e resultados ficam em `qa/journey/`.
+Com o servidor iniciado:
 
-O script aceita `CHROME_PATH` apontando para um Chromium instalado. Os testes visuais usam renderização por software para funcionar no ambiente de automação; isso não é uma medição de FPS em GPU física.
+```powershell
+node anatomy-qa.mjs
+node flow-qa.mjs
+node editorial-qa.mjs
+node journey-qa.mjs
+node interaction-qa.mjs
+```
+
+`flow-qa.mjs` verifica a expansão e o recolhimento das partículas, a contenção de uma rajada de 8000 px, gestos contínuos, repouso e reversão. `editorial-qa.mjs` inspeciona frases e enquadramentos em três tamanhos desktop, captura os capítulos, compara a reversão e exercita rolagens lentas e rápidas. `journey-qa.mjs` verifica estados, repouso e controles. `interaction-qa.mjs` verifica roda do mouse, URL de entrada e redimensionamento; a verificação de fallback é opcional via `CHECK_FALLBACK=1`.
+
+Os scripts aceitam `CHROME_PATH` apontando para um Chromium instalado e usam renderização por software. Não constituem uma medição de FPS em GPU física. Relatórios e capturas atuais: `qa/editorial/` e `qa/journey/`. Registro da rodada: `qa/VALIDACAO.md`.
+
+O cérebro participa do mesmo `Points` que conduz a experiência. A formação anatômica é interpolada na GPU e converge para as 432 trajetórias existentes antes da expansão verde. Essas trajetórias e os destinos posteriores permanecem iguais. Um buffer de coordenadas é reutilizado, sem sortear pontos nem reconstruir geometrias durante a rolagem.
