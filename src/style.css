@@ -55,3 +55,12 @@
 /* Gallery composition: wide helical ribbon around a blue particle core. */
 .orbital-gallery .gallery-copy{top:27%;width:30%}.orbital-gallery .gallery-copy h2{font-size:clamp(40px,4.8vw,82px);line-height:1.04}.orbital-gallery .gallery-copy h2 em{font-weight:650}.orbital-gallery .case-card{aspect-ratio:1.75;border-radius:3px}.orbital-gallery .gallery-count{color:var(--lime)}.orbital-gallery .case-caption>span{color:var(--lime)}@media(max-width:700px){.orbital-gallery .gallery-copy{top:16%;width:86%}.orbital-gallery .gallery-copy h2{font-size:34px}.orbital-gallery .gallery-copy h2 br:last-child{display:none}}
 @media(max-width:700px){.orbital-gallery .orbit-space{clip-path:inset(0 -100% 0 -100%)}}
+/* Approved proposal A: independent reading column and a complete drawing bench. */
+@media(min-width:701px){
+ .paper-intro{left:6%;width:33%;max-width:520px}
+ .paper-intro h2{font-size:clamp(36px,3.4vw,60px)}
+ .drawing{left:6%;right:auto;top:33%;bottom:auto;width:31%;max-width:510px}
+ .drawing h2{font-size:clamp(32px,3.2vw,56px);line-height:1.13}
+ .drawing .narrative-prelude{font-size:clamp(14px,1.15vw,20px)}
+ .drawing .narrative-note{margin-top:28px}
+}

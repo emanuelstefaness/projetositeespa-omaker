@@ -10,7 +10,7 @@ export function Narrative({progress,staticMode}:{progress:number;staticMode:bool
  if(index===0)content=<><p className="narrative-kicker">DO MUNDO DAS IDEIAS AO MUNDO REAL</p><h1>Tudo o que<br/>existe um dia<br/>foi apenas<br/>uma <em>ideia.</em></h1><p className="narrative-note">O começo de toda transformação.</p></>;
  else if(index===1){start=.128;end=.158;content=<h2>Mas ideias não<br/>transformam o mundo<br/>enquanto permanecem<br/><em>na cabeça.</em></h2>;}
  else if(index===2)content=<><p className="narrative-prelude">Para transformar o mundo,</p><h2>primeiro é preciso<br/>dar forma ao<br/><em>pensamento.</em></h2></>;
- else if(index===3)content=<><p className="narrative-prelude">É no primeiro traço que</p><h2>a imaginação<br/>começa a se tornar<br/><em>projeto.</em></h2><p className="narrative-note">M—01 / ESTUDO DE UMA POSSIBILIDADE</p></>;
+ else if(index===3){end=.414;content=<><p className="narrative-prelude">É no primeiro traço que</p><h2>a imaginação<br/>começa a se tornar<br/><em>projeto.</em></h2><p className="narrative-note">M—01 / ESTUDO DE UMA POSSIBILIDADE</p></>;}
  else if(index===4)content=<><p className="narrative-prelude">O que era pensamento<br/>agora ocupa</p><h2><em>espaço.</em></h2></>;
  else if(index===5){const verb=VERBS.find(v=>p<v.end)||VERBS[3];start=verb.start;end=verb.end;if(p>=.615)layout+=' working';content=<><p className="narrative-kicker">PROTOTIPAR É DESCOBRIR</p><h2>{verb.word}</h2><p className="narrative-note">{verb.note}</p></>;}
  else if(index===6)content=<h2>Tecnologia para<br/>transformar<br/>possibilidades<br/>em <em>realidade.</em></h2>;

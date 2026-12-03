@@ -1,6 +1,6 @@
 # Entrega — galeria helicoidal e continuidade narrativa
 
-Estado: implementação local. Abertura preservada; propostas de desenho técnico aguardam escolha. Nenhum envio ao GitHub nesta etapa.
+Estado atualizado: implementação local. Abertura preservada; proposta A aprovada pelo usuário e aplicada. As pendências de aprovação descritas abaixo registram a entrega anterior. Nenhum envio ao GitHub nesta etapa.
 
 ## Diagnóstico e checkpoint
 
@@ -83,3 +83,9 @@ Aplicada à galeria: núcleo azul com 0,60 de raio, faixa helicoidal verde com r
 - [Proposta A](C:/Users/celei/Documents/Codex/2026-12-02/files-pasted-by-the-user-espa/outputs/espaco-maker/qa/gallery/proposal-A.png)
 - [Proposta B](C:/Users/celei/Documents/Codex/2026-12-02/files-pasted-by-the-user-espa/outputs/espaco-maker/qa/gallery/proposal-B.png)
 - [Proposta C](C:/Users/celei/Documents/Codex/2026-12-02/files-pasted-by-the-user-espa/outputs/espaco-maker/qa/gallery/proposal-C.png)
+
+## Proposta A — aprovada e aplicada em 3 de dezembro de 2026
+
+Após a escolha explícita do usuário, a etapa de desenho recebeu coluna de leitura à esquerda e enquadramento do conjunto à direita. A câmera abre o campo de visão entre 22% e 30%, aproxima discretamente entre 32% e 39,5% e retorna à trajetória anterior entre 41,4% e 44%. A frase do desenho termina em 41,4%, antes da aproximação final. Folha, régua, lápis, geometria do desenho e partículas são os mesmos.
+
+Build passou. Nove estados da transição foram capturados sem erros no navegador, com inspeção em 1440×1000 e 1280×720 e verificação do retorno. Resultados em `qa/proposal-a/`.

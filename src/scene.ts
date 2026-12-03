@@ -175,6 +175,8 @@ export async function createScene(canvas:HTMLCanvasElement) {
     // Opening: the profile sits on the right third, as in the reference; it eases into the approach offset.
     const openingFrame=OPENING_FRAME*(1-smooth(global,.018,.055));
     const headFrame=.24*smooth(global,.018,.055)*(1-smooth(global,.13,.18))+openingFrame;
+    const paperReading=smooth(global,.22,.30)*(1-smooth(global,.414,.44));
+    const paperFrame=.21*paperReading;
     const testFrame=.20*smooth(global,.612,.632)*(1-smooth(global,.692,.72));
     const buildFrame=.23*smooth(global,.72,.75)*(1-smooth(global,.84,.90));
     if(!mobile){
@@ -183,7 +185,8 @@ export async function createScene(canvas:HTMLCanvasElement) {
       camera.position.lerp(subject.clone().add(new T.Vector3(5,3.7,8.4)),reading);
       const orientation=camera.quaternion.clone();camera.lookAt(subject.add(new T.Vector3(0,1.6,0)));
       camera.quaternion.copy(orientation.slerp(camera.quaternion,reading));
-      camera.setViewOffset(width,height,-width*(headFrame+testFrame+buildFrame),0,width,height);
+      camera.setViewOffset(width,height,-width*(headFrame+paperFrame+testFrame+buildFrame),0,width,height);
+      camera.fov=mix(camera.fov,mix(65,61,smooth(global,.32,.395)),paperReading);
       camera.fov=mix(camera.fov,mix(44,39,smooth(global,.65,.69)),reading);camera.fov=mix(camera.fov,52,buildFrame/.23);camera.updateProjectionMatrix();
     }
     else camera.clearViewOffset();
