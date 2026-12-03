@@ -1,3 +1,4 @@
+import {Gallery,GALLERY_VH,CASES} from './Gallery';
 import React, { useEffect, useRef, useState } from 'react';
 import { DEFAULTS, MOMENTS, clamp, momentAt } from './timeline';
 import type { createScene } from './scene';
@@ -21,7 +22,9 @@ export default function App(){
   const scene=useRef<Awaited<ReturnType<typeof createScene>>|null>(null);
   const config=useRef({smoothing,fabricationEnd,reduced});config.current={smoothing,fabricationEnd,reduced};
   const [debugOpen,setDebugOpen]=useState(true);
-  const step=momentAt(reduced?1:progress),moment=MOMENTS[step];
+  useEffect(()=>{if(progress>.88)CASES.forEach(c=>{const image=new Image();image.src=c.image;});},[progress>.88]);
+  const introProgress=clamp(progress);
+  const step=momentAt(reduced?1:introProgress),moment=MOMENTS[step];
   useEffect(()=>{
     const media=matchMedia('(prefers-reduced-motion: reduce)');const onChange=()=>setReduced(media.matches);
     media.addEventListener('change',onChange);return()=>media.removeEventListener('change',onChange);
@@ -40,7 +43,7 @@ export default function App(){
   },[]);
   useEffect(()=>{
     let raf=0,current=progress,target=progress,last=performance.now();
-    const measure=()=>{const el=section.current!;target=reduced||status==='fallback'?1:scrollToProgress(clamp(-el.getBoundingClientRect().top/Math.max(1,el.offsetHeight-innerHeight)));schedule();};
+    const measure=()=>{const el=section.current!;target=reduced||status==='fallback'?1:(()=>{const distance=-el.getBoundingClientRect().top,range=(scrollVh/100-1)*innerHeight;return distance<=range?scrollToProgress(clamp(distance/range)):1+clamp((distance-range)/(GALLERY_VH/100*innerHeight));})();schedule();};
     function tick(now:number){
       raf=0;const dt=Math.min((now-last)/1000,.25);last=now;
       const tau=config.current.smoothing;
@@ -55,11 +58,11 @@ export default function App(){
     return()=>{cancelAnimationFrame(raf);window.removeEventListener('scroll',measure);window.removeEventListener('resize',measure);};
   },[scrollVh,smoothing,fabricationEnd,reduced,status]);
   useEffect(()=>{if(status==='ready'&&!reduced&&smoothing>0&&section.current)return installReadingScroll(section.current);},[status,reduced,smoothing,scrollVh]);
-  useEffect(()=>{if(status==='ready'&&query.has('p')){const p=Number(query.get('p'));if(Number.isFinite(p))jump(clamp(p));}},[status]);
-  function jump(p:number){if(reduced)return;const el=section.current!;window.scrollTo({top:el.offsetTop+progressToScroll(p)*(el.offsetHeight-innerHeight),behavior:'instant'});}
-  function skip(){document.getElementById('portfolio')?.scrollIntoView({behavior:'instant'});document.getElementById('portfolio-title')?.focus({preventScroll:true});}
+  useEffect(()=>{if(status==='ready'&&query.has('p')){const p=Number(query.get('p'));if(Number.isFinite(p))jump(clamp(p,0,2));}},[status]);
+  function jump(p:number){if(reduced)return;const el=section.current!;window.scrollTo({top:el.offsetTop+(p<=1?progressToScroll(p)*(scrollVh/100-1)*innerHeight:(scrollVh/100-1)*innerHeight+(p-1)*GALLERY_VH/100*innerHeight),behavior:'instant'});}
+  function skip(){jump(1.22);document.getElementById('portfolio-title')?.focus({preventScroll:true});}
   const isStatic=reduced||status==='fallback';
-  const theme=themeAt(isStatic?1:progress);
+  const theme=progress>1?'navy':themeAt(isStatic?1:progress);
   const dark=theme==='navy';
   const experiment=experimentField(progress);
   return <>
@@ -70,22 +73,23 @@ export default function App(){
       <button className="skip-button" onClick={skip}>Pular experiência <span aria-hidden="true">↗</span></button>
     </header>
     <main>
-      <section id="inicio" className={`experience ${isStatic?'static':''}`} ref={section} style={{height:isStatic?'100svh':`${scrollVh}vh`}} aria-label="Do mundo das ideias ao mundo real">
+      <section id="inicio" className={`experience ${isStatic?'static':''}`} ref={section} data-intro-vh={scrollVh} style={{height:isStatic?'100svh':`${scrollVh+GALLERY_VH}vh`}} aria-label="Do mundo das ideias ao mundo real">
         <div className={`stage theme-${theme}`} data-moment={step+1}>
 
           <div className="canvas-wrap"><canvas ref={canvas} aria-label={`Momento ${step+1}: ${moment.label}. Garra robótica M-01 em transformação.`} role="img"/>{status==='fallback'&&<Fallback/>}</div>
           {status==='loading'&&<div className="loading" role="status">Preparando possibilidades<span>•••</span></div>}
           <div className="experiment-field" aria-hidden="true" style={{clipPath:`polygon(0 ${100-experiment*125}%,100% ${120-experiment*145}%,100% 100%,0 100%)`}}/>
-          <Narrative progress={progress} staticMode={isStatic}/>
-          <div className="stage-bottom">
+          <div style={{opacity:progress>1?1-Math.min(1,(progress-1)/.08):1}}><Narrative progress={introProgress} staticMode={isStatic}/></div>
+          {!isStatic&&progress>=1&&<Gallery progress={progress-1} onSelect={i=>jump(1.22+.70*i/Math.max(1,CASES.length-1))}/>}
+          <div className="stage-bottom" style={{opacity:progress>1?0:1}}>
             <div className="scroll-cue"><span className="scroll-icon" aria-hidden="true">↓</span><span>{isStatic?'Ideias ganham vida.':progress<.05?'Role para acompanhar a ideia':progress>.95?'A história continua.':'Avance. Volte. Descubra.'}<small>{isStatic?'Da imaginação à realidade.':`0${step+1} / ${moment.label}`}</small></span></div>
-            <span className="progress-number" aria-label={`${Math.round(progress*100)} por cento`}>{String(Math.round(progress*100)).padStart(3,'0')}<small>%</small></span>
+            <span className="progress-number" aria-label={`${Math.round(introProgress*100)} por cento`}>{String(Math.round(introProgress*100)).padStart(3,'0')}<small>%</small></span>
           </div>
-          <nav className="timeline-nav" aria-label="Momentos da experiência">{MOMENTS.map((m,i)=><button key={m.label} aria-current={step===i?'step':undefined} disabled={isStatic} onClick={()=>jump(m.start+.004)}><span className="track"><i style={{width:`${(clamp((progress-m.start)/(m.end-m.start))*100).toFixed(5)}%`}}/></span><span className="moment-number">0{i+1}</span><span>{m.label}</span></button>)}</nav>
+          <nav style={{visibility:progress>1?'hidden':'visible'}} className="timeline-nav" aria-label="Momentos da experiência">{MOMENTS.map((m,i)=><button key={m.label} aria-current={step===i?'step':undefined} disabled={isStatic} onClick={()=>jump(m.start+.004)}><span className="track"><i style={{width:`${(clamp((progress-m.start)/(m.end-m.start))*100).toFixed(5)}%`}}/></span><span className="moment-number">0{i+1}</span><span>{m.label}</span></button>)}</nav>
         </div>
       </section>
       {isStatic&&<section className="accessible-story"><p className="eyebrow">{reduced?'EXPERIÊNCIA COM MOVIMENTO REDUZIDO':'A JORNADA DA IDEIA'}</p><h2>Do primeiro pensamento <br/>ao primeiro protótipo.</h2><ol>{MOMENTS.map(m=><li key={m.label}><strong>{m.title}</strong><p>{m.detail}</p></li>)}</ol></section>}
-      <section id="portfolio" className="portfolio"><p className="eyebrow">ESPAÇO MAKER / O PRÓXIMO CAPÍTULO</p><h2 id="portfolio-title" tabIndex={-1}>Aqui, ideias<br/>ganham <em>vida.</em></h2><div className="portfolio-footer"><p>Este é só o começo.<br/><span>Em breve, os projetos que já saíram da imaginação.</span></p><button onClick={()=>{window.scrollTo({top:0,behavior:'instant'});jump(0);}}>Rever a experiência <span aria-hidden="true">↗</span></button></div><div className="portfolio-rule"><span>UM ESPAÇO PARA O QUE VEM A SEGUIR</span><span>CILLA TECH PARK</span></div></section>
+      {isStatic&&<Gallery progress={.22} staticMode onSelect={()=>{}}/>}
     </main>
     {debug&&<aside className={`debug-panel ${debugOpen?'':'collapsed'}`} aria-label="Controles de prototipagem"><button className="debug-heading" onClick={()=>setDebugOpen(!debugOpen)}>LAB / TIMELINE <span>{debugOpen?'−':'+'}</span></button>{debugOpen&&<><label>Progresso <output>{(progress*100).toFixed(1)}%</output><input aria-label="Progresso manual" type="range" min="0" max="1" step="0.001" value={progress} onChange={e=>jump(Number(e.target.value))}/></label><div className="debug-moments">{MOMENTS.map((m,i)=><button key={m.label} title={m.label} onClick={()=>jump(m.start+.001)}>{i+1}</button>)}</div><label>Duração da rolagem <output>{scrollVh}vh</output><input aria-label="Duração da rolagem" type="range" min="1000" max="1800" step="50" value={scrollVh} onChange={e=>setScrollVh(+e.target.value)}/></label><label>Suavização <output>{smoothing.toFixed(2)}s</output><input aria-label="Suavização" type="range" min="0" max="0.4" step=".01" value={smoothing} onChange={e=>setSmoothing(+e.target.value)}/></label><label>Fim da fabricação <output>{Math.round(fabricationEnd*100)}%</output><input aria-label="Fim da fabricação" type="range" min=".84" max=".91" step=".01" value={fabricationEnd} onChange={e=>setFabricationEnd(+e.target.value)}/></label><button className="debug-reset" onClick={()=>jump(0)}>↺ Reiniciar experiência</button><label className="check"><input type="checkbox" checked={reduced} onChange={e=>setReduced(e.target.checked)}/> Movimento reduzido</label></>}</aside>}
   </>;

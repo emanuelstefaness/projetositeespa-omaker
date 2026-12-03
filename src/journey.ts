@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {HELIX} from './Gallery';
 import {CAMERA_KEYS,atmosphere,clamp,mix,segment,smooth} from './timeline';
 import {BRAIN_CENTER,HEAD_SCALE,type BrainCloud} from './anatomy';
 import {BRAND,flowField} from './art-direction';
@@ -46,6 +47,16 @@ export function particleJourney(scene:T.Scene,parts:OutlinePart[],brain:BrainClo
  const routeTexture=new T.DataTexture(routeData,count,1,T.RGBAFormat,T.FloatType);
  routeTexture.minFilter=routeTexture.magFilter=T.NearestFilter;routeTexture.needsUpdate=true;
  for(let i=0;i<totalCount;i++){guide[i]=((i%count)+.5)/count;detail[i]=i>=count?1:0;}
+ const helixCount=Math.min(totalCount,HELIX.density),helix=new Float32Array(totalCount*3),helixRegion=new Float32Array(totalCount);
+ for(let i=0;i<totalCount;i++){
+  const t=i/(helixCount-1),a=t*Math.PI*2*HELIX.turns,seed=brain.seeds[i];
+  const strand=i%5,angle=strand<3?a+seed*.45:seed*Math.PI*2;
+  const radius=strand<3?HELIX.radius+(seed-.5)*.35:HELIX.core*Math.sqrt(seed);
+  helixRegion[i]=strand<3?1:0;
+  helix.set([Math.cos(angle)*radius,(t-.5)*HELIX.height,Math.sin(angle)*radius],i*3);
+ }
+ geometry.setAttribute('aHelixRegion',new T.BufferAttribute(helixRegion,1));
+ geometry.setAttribute('aHelix',new T.BufferAttribute(helix,3));
  geometry.setAttribute('aBrain',new T.BufferAttribute(brain.positions,3));
  geometry.setAttribute('aBrainNormal',new T.BufferAttribute(brain.normals,3));
  geometry.setAttribute('aSeed',new T.BufferAttribute(brain.seeds,1));
@@ -58,14 +69,22 @@ export function particleJourney(scene:T.Scene,parts:OutlinePart[],brain:BrainClo
  for(let i=count;i<totalCount;i++)field.set(field.subarray((i%count)*3,(i%count)*3+3),i*3);
  geometry.setAttribute('aField',new T.BufferAttribute(field,3));
  const material=new T.ShaderMaterial({transparent:true,depthWrite:false,toneMapped:false,uniforms:{
-  uRoutes:{value:routeTexture},uBrainRelease:{value:0},uTime:{value:0},uMotion:{value:HEAD_SCALE},uDetails:{value:1},uProjectionScale:{value:800},uFlow:{value:0},uGather:{value:0},uFillSize:{value:120},uCore:{value:new T.Vector2()},uLime:{value:new T.Color(BRAND.lime)},
+  uGallery:{value:0},uFormation:{value:0},uOrbit:{value:0},uRoutes:{value:routeTexture},uBrainRelease:{value:0},uTime:{value:0},uMotion:{value:HEAD_SCALE},uDetails:{value:1},uProjectionScale:{value:800},uFlow:{value:0},uGather:{value:0},uFillSize:{value:120},uCore:{value:new T.Vector2()},uLime:{value:new T.Color(BRAND.lime)},
  },vertexShader:`
   attribute vec3 color;attribute float aSize;attribute vec3 aField;
-  attribute vec3 aBrain,aBrainNormal;attribute float aSeed,aGuide,aDetail;
+  attribute float aHelixRegion;attribute vec3 aHelix;uniform float uGallery,uFormation,uOrbit;attribute vec3 aBrain,aBrainNormal;attribute float aSeed,aGuide,aDetail;
   varying vec3 vColor;varying float vVisible,vAlpha,vBrain,vFill;
   uniform sampler2D uRoutes;uniform float uBrainRelease,uDetails,uTime,uMotion;
   uniform float uProjectionScale,uFlow,uGather,uFillSize;uniform vec2 uCore;uniform vec3 uLime;
   void main(){
+   if(uGallery>.5){
+    float a=uOrbit+uTime*${HELIX.ambient.toFixed(3)};mat2 turn=mat2(cos(a),-sin(a),sin(a),cos(a));
+    vec3 h=aHelix;h.xz=turn*h.xz;h.xz*=mix(.08,1.,uFormation);h.y*=mix(.05,1.,uFormation);
+    h.x+=sin(uTime*.4+aSeed*30.)*.015;
+    vec4 mv=modelViewMatrix*vec4(h,1.);gl_Position=projectionMatrix*mv;
+    gl_PointSize=clamp(${(HELIX.pointSize*12).toFixed(1)}/max(1.,-mv.z),1.5,4.);vColor=mix(vec3(.24,.65,.85),uLime,aHelixRegion)*mix(.65,1.35,aSeed);
+    vAlpha=uFormation*${HELIX.intensity.toFixed(2)};vVisible=1.;vBrain=.4;vFill=0.;return;
+   }
    vec4 route=texture2D(uRoutes,vec2(aGuide,.5));
    // Living brain: every point breathes along its surface normal and drifts slowly around it.
    vec3 n=normalize(aBrainNormal);float phase=aSeed*43.98;
@@ -127,8 +146,10 @@ export function particleJourney(scene:T.Scene,parts:OutlinePart[],brain:BrainClo
  const temp=new T.Vector3(),dest=new T.Vector3(),cloud=new T.Vector3(),bright=new T.Color(0xc5ff6c),ink=new T.Color(0x063a70),lime=new T.Color(0xa1f01f),c=new T.Color();
  return {
   dispose(){routeTexture.dispose();},
+  gallery(formation:number,orbit:number){material.uniforms.uGallery.value=1;material.uniforms.uFormation.value=formation;material.uniforms.uOrbit.value=orbit;geometry.setDrawRange(0,helixCount);points.visible=true;points.renderOrder=0;material.depthTest=true;},
   setTime(seconds:number){material.uniforms.uTime.value=seconds;},
   update(p:number,camera:T.PerspectiveCamera,pixelHeight:number,buildHeight:number,progress:number){
+   material.uniforms.uGallery.value=0;
    const expansion=flowField(progress);
    // The brain stays whole until the lime field covers the screen; the swap to
    // the travelling particles happens there, out of sight.

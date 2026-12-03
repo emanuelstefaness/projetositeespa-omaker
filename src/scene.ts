@@ -1,4 +1,5 @@
 import * as T from 'three';
+import {galleryIndex} from './Gallery';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {BRAND,COLOR_KEYS,visualTime,flowField} from './art-direction';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -145,7 +146,16 @@ export async function createScene(canvas:HTMLCanvasElement) {
   function render(raw:number,options:SceneOptions) {
     lastRaw=raw;lastOptions=options;
     const global=options.reduced?1:clamp(raw),p=visualTime(global),fabricationEnd=visualTime(options.fabricationEnd);
-    if(lastP===global || disposed)return;lastP=global;
+    if(lastP===raw || disposed)return;lastP=raw;
+    if(raw>1){
+      const g=clamp(raw-1);world.visible=false;background.set(BRAND.blue).lerp(new T.Color(BRAND.ink),smooth(g,0,.18));(scene.fog as T.Fog).color.copy(background);
+      canvas.closest<HTMLElement>('.stage')?.style.setProperty('--scene-bg',background.getStyle());
+      camera.clearViewOffset();camera.position.set(0,0,12);camera.up.set(0,1,0);camera.lookAt(0,0,0);camera.fov=45;
+      camera.setViewOffset(width,height,-width*.20,0,width,height);camera.updateProjectionMatrix();
+      particles.gallery(smooth(g,0,.2),galleryIndex(g)*.25);renderer.render(scene,camera);
+      canvas.dataset.gallery=g.toFixed(4);canvas.dataset.drawcalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);return;
+    }
+    canvas.dataset.gallery='0';
     const mobile=width<700,dark=atmosphere(p);
     const stop=Math.max(1,colorStops.findIndex(k=>k.p>=global));
     const a=colorStops[stop-1],b=colorStops[stop];
@@ -154,7 +164,7 @@ export async function createScene(canvas:HTMLCanvasElement) {
     // the clear pass. Avoid rendering the hidden world and hundreds of layers.
     const filled=flowField(global)===1;
     if(filled)background.set(BRAND.lime);
-    world.visible=!filled;
+    world.visible=!filled&&global<.975;
     // The drawing bench sits beyond the brain: during the approach its white paper would flash at
     // the frame edge. It is only needed after the field has turned green.
     sheet.visible=global>=.128;
@@ -166,7 +176,7 @@ export async function createScene(canvas:HTMLCanvasElement) {
     const openingFrame=OPENING_FRAME*(1-smooth(global,.018,.055));
     const headFrame=.24*smooth(global,.018,.055)*(1-smooth(global,.13,.18))+openingFrame;
     const testFrame=.20*smooth(global,.612,.632)*(1-smooth(global,.692,.72));
-    const buildFrame=.16*smooth(global,.72,.75)*(1-smooth(global,.84,.90));
+    const buildFrame=.23*smooth(global,.72,.75)*(1-smooth(global,.84,.90));
     if(!mobile){
       const reading=smooth(global,.613,.632)*(1-smooth(global,.688,.718));
       const subject=objectRoute.getPoint(smooth(p,.67,.79));
@@ -174,7 +184,7 @@ export async function createScene(canvas:HTMLCanvasElement) {
       const orientation=camera.quaternion.clone();camera.lookAt(subject.add(new T.Vector3(0,1.6,0)));
       camera.quaternion.copy(orientation.slerp(camera.quaternion,reading));
       camera.setViewOffset(width,height,-width*(headFrame+testFrame+buildFrame),0,width,height);
-      camera.fov=mix(camera.fov,42,reading);camera.updateProjectionMatrix();
+      camera.fov=mix(camera.fov,mix(44,39,smooth(global,.65,.69)),reading);camera.fov=mix(camera.fov,52,buildFrame/.23);camera.updateProjectionMatrix();
     }
     else camera.clearViewOffset();
     const lift=smooth(p,.52,.65),travel=smooth(p,.67,.79);
@@ -191,8 +201,10 @@ export async function createScene(canvas:HTMLCanvasElement) {
     sculpture.material.uniforms.uOpacity.value=headOpacity;
     head.visible=p<.28&&headOpacity>0;
     environments.update(global);
+    sheet.position.y=BENCH.y-8*smooth(global,.58,.615);
     (scene.fog as T.Fog).near=mix(13.5,18,smooth(p,.08,.28));
     (scene.fog as T.Fog).far=mix(16,66,smooth(p,.08,.28));
+    const clearing=smooth(global,.963,.974);(scene.fog as T.Fog).near*=1-clearing;(scene.fog as T.Fog).far=mix((scene.fog as T.Fog).far,.01,clearing);
     objectRoute.getPoint(travel,productPivot.position);
     productPivot.rotation.set(mix(-Math.PI/2,0,lift),-.18*smooth(p,.92,1),0);
     const explode=Math.sin(segment(p,.67,.79)*Math.PI)*.65*(1-smooth(global,.61,.63));
@@ -253,7 +265,7 @@ export async function createScene(canvas:HTMLCanvasElement) {
   // The brain is alive while it is on screen: redraw on the clock only then.
   function loop(now:number){
     loopRaf=requestAnimationFrame(loop);
-    if(disposed||lastOptions.reduced||clamp(lastRaw)>=.128)return;
+    if(disposed||document.hidden||lastOptions.reduced||(lastRaw>=.128&&lastRaw<=1))return;
     particles.setTime(now/1000);lastP=-1;render(lastRaw,lastOptions);
   }
   loopRaf=requestAnimationFrame(loop);

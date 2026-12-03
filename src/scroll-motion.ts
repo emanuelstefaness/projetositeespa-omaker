@@ -37,7 +37,7 @@ export function progressPerSecond(p:number){
  * The short bounded queue discards excess momentum instead of storing a tour. */
 export function installReadingScroll(section:HTMLElement){
  let raf=0,pending=0,last=0,lastInput=0,expectedY=window.scrollY;
- const bounds=()=>({start:section.offsetTop,range:Math.max(1,section.offsetHeight-innerHeight)});
+ const bounds=()=>({start:section.offsetTop,range:Math.max(1,(Number(section.dataset.introVh||1400)/100-1)*innerHeight)});
  function speed(){
   const {start,range}=bounds(),p=scrollToProgress(clamp((scrollY-start)/range));
   const derivative=(progressToScroll(clamp(p+.0001))-progressToScroll(clamp(p-.0001)))/.0002;
@@ -63,6 +63,7 @@ export function installReadingScroll(section:HTMLElement){
   if(event.ctrlKey||event.metaKey||!event.cancelable||Math.abs(event.deltaX)>Math.abs(event.deltaY)||innerWidth<701)return;
   if((event.target as Element)?.closest?.('.debug-panel,input,textarea,select,[contenteditable=true]'))return;
   const {start,range}=bounds(),delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1);
+  if(scrollToProgress(clamp((scrollY-start)/range))>=OPENING_END)return;
   if(!delta||scrollY<start||scrollY>start+range||(scrollY<=start&&delta<0)||(scrollY>=start+range&&delta>0))return;
   event.preventDefault();
   lastInput=performance.now();

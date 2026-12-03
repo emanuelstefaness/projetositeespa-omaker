@@ -16,7 +16,7 @@ export function visualTime(p:number){
  const a=TIME_MAP[i-1],b=TIME_MAP[i];
  return mix(a[1],b[1],segment(p,a[0],b[0]));
 }
-export const flowField=(p:number)=>smooth(p,.102,.128)*(1-smooth(p,.190,.218));
+export const flowField=(p:number)=>smooth(p,.102,.128)*(1-smooth(p,.140,.158));
 export const experimentField=(p:number)=>smooth(p,.578,.585)*(1-smooth(p,.615,.628));
 export function themeAt(p:number){
  if(flowField(p)>.95||(p>=.583&&p<.705))return 'lime';
