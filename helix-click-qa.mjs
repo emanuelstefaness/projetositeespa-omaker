@@ -1,0 +1,17 @@
+import {chromium} from '@playwright/test';
+const browser=await chromium.launch({headless:true,executablePath:'C:/Users/celei/AppData/Local/ms-playwright/chromium-1234/chrome-win64/chrome.exe',args:['--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+const p=await browser.newPage({viewport:{width:1440,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));
+await p.goto('http://127.0.0.1:5173/?debug=1');await p.waitForFunction(()=>document.querySelector('canvas')?.dataset.camera,null,{timeout:60000});
+await p.getByLabel('Suavização',{exact:true}).fill('0');await p.addStyleTag({content:'.debug-panel{visibility:hidden!important}'});
+await p.waitForFunction(()=>window.__helix,null,{timeout:60000});
+const act=()=>p.evaluate(()=>document.querySelector('canvas').dataset.active);
+const out={};
+await p.getByRole('button',{name:/Pular experiência/}).click();await p.waitForFunction(()=>document.querySelector('canvas').dataset.active==='0',null,{timeout:90000});await p.waitForTimeout(3000);out.skip=await act();
+await p.mouse.click(1000,440);await p.waitForTimeout(1500);out.detailAfterActiveClick=await p.locator('.case-detail').count();
+await p.keyboard.press('Escape');await p.waitForTimeout(800);out.detailAfterEsc=await p.locator('.case-detail').count();
+await p.getByRole('button',{name:'Selecionar AgroTech'}).click();await p.waitForTimeout(3000);out.rail3=await act();
+await p.getByRole('button',{name:'Explorar área ↗'}).click();await p.waitForTimeout(1200);out.explore=await p.locator('.case-detail h3').textContent();
+await p.screenshot({path:'qa/helix/desktop-detail.png'});
+await p.getByRole('button',{name:'← Voltar à órbita'}).click();await p.waitForTimeout(800);
+const n=await p.evaluate(()=>window.__helix.pick(150,560));out.pickLeftNeighbour=n;
+console.log(JSON.stringify({out,errors}));await browser.close();

@@ -1,0 +1,189 @@
+{
+  "states": [
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "exploring",
+      "progress": "0.0000",
+      "visualTime": "0.0000",
+      "drawcalls": "11",
+      "camera": "0.0000,0.5000,12.0000",
+      "particles": "2.1800,1.3500,0.4500,1.9128,1.5997,0.4494,2.1164,1.2835,0.4509",
+      "fov": "34.00",
+      "build": "0.0000",
+      "triangles": "60148",
+      "product": "12.0000,-0.9400,-8.4000"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "exploring",
+      "progress": "0.0400",
+      "visualTime": "0.0286",
+      "drawcalls": "4",
+      "camera": "1.2108,1.0212,8.7771",
+      "particles": "2.1642,1.3976,0.4924,1.8667,1.5038,0.3150,2.2039,1.1974,0.5502",
+      "fov": "38.78",
+      "build": "0.0000",
+      "triangles": "60100",
+      "product": "12.0000,-0.9400,-8.4000"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "exploring",
+      "progress": "0.0800",
+      "visualTime": "0.0840",
+      "drawcalls": "9",
+      "camera": "2.4547,1.3319,3.8892",
+      "particles": "2.0987,1.3974,0.5016,1.9905,1.2522,0.2864,2.2226,1.2647,0.5709",
+      "fov": "51.81",
+      "build": "0.0000",
+      "triangles": "60146",
+      "product": "12.0000,-0.9400,-8.4000"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "exploring",
+      "progress": "0.1151",
+      "visualTime": "0.1441",
+      "drawcalls": "17",
+      "camera": "0.1549,1.8067,2.0551",
+      "particles": "2.0999,1.3500,0.4500,2.2468,1.3733,0.3740,2.4592,1.3453,0.1927",
+      "fov": "63.45",
+      "build": "0.0000",
+      "triangles": "60784",
+      "product": "12.0000,-0.9400,-8.4000"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "exploring",
+      "progress": "0.1500",
+      "visualTime": "0.1736",
+      "drawcalls": "0",
+      "camera": "1.4622,1.8824,1.9739",
+      "particles": "2.1000,1.3500,0.4500,3.1424,1.3763,-0.1329,3.5583,1.3791,-0.5169",
+      "fov": "62.28",
+      "build": "0.0000",
+      "triangles": "0",
+      "product": "12.0000,-0.9400,-8.4000"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "exploring",
+      "progress": "0.2080",
+      "visualTime": "0.2530",
+      "drawcalls": "13",
+      "camera": "5.6007,3.0590,-3.0002",
+      "particles": "4.7921,1.6478,-2.1584,8.1084,1.3995,-4.8314,7.8447,1.4082,-5.5334",
+      "fov": "58.08",
+      "build": "0.0000",
+      "triangles": "960",
+      "product": "12.0000,-0.9400,-8.4000"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "exploring",
+      "progress": "0.2600",
+      "visualTime": "0.3389",
+      "drawcalls": "13",
+      "camera": "13.7315,3.8987,-6.7762",
+      "particles": "12.0689,0.1990,-9.0911,12.0691,-0.1430,-9.4670,12.2892,-0.2136,-9.4407",
+      "fov": "49.01",
+      "build": "0.0000",
+      "triangles": "960",
+      "product": "12.0000,-0.9400,-8.4000"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "exploring",
+      "progress": "0.4900",
+      "visualTime": "0.5700",
+      "drawcalls": "44",
+      "camera": "14.8203,3.5157,-6.1369",
+      "particles": "12.0000,-0.5098,-8.4654,12.2161,-0.5170,-8.4696,12.4227,-0.5364,-8.4806",
+      "fov": "47.01",
+      "build": "0.0000",
+      "triangles": "960",
+      "product": "12.0000,-0.9400,-8.4000"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "testing",
+      "progress": "0.6350",
+      "visualTime": "0.7183",
+      "drawcalls": "44",
+      "camera": "20.2810,4.4414,-3.8944",
+      "particles": "15.2810,1.0114,-11.2644,15.4971,1.0114,-11.2895,15.7037,1.0114,-11.3569",
+      "fov": "42.00",
+      "build": "0.0000",
+      "triangles": "960",
+      "product": "15.2810,0.7414,-12.2944"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "refined",
+      "progress": "0.7600",
+      "visualTime": "0.8300",
+      "drawcalls": "94",
+      "camera": "27.0000,2.5000,-19.8000",
+      "particles": "25.0000,0.2700,-22.9700,25.2161,0.2700,-22.9951,25.4227,0.2700,-23.0625",
+      "fov": "43.00",
+      "build": "0.3077",
+      "triangles": "9928",
+      "product": "25.0000,0.0000,-24.0000"
+    },
+    {
+      "engine": "three.js r180",
+      "brainCount": "24192",
+      "experiment": "refined",
+      "progress": "0.9900",
+      "visualTime": "0.9960",
+      "drawcalls": "62",
+      "camera": "29.9628,4.7698,-13.4010",
+      "particles": "24.8169,0.2700,-22.9864,25.0340,0.2700,-22.9726,25.2493,0.2700,-23.0023",
+      "fov": "38.02",
+      "build": "1.0000",
+      "triangles": "9928",
+      "product": "25.0000,0.0000,-24.0000"
+    }
+  ],
+  "comparison": [
+    {
+      "p": 0.15,
+      "differentPixels": 0
+    },
+    {
+      "p": 0.26,
+      "differentPixels": 0
+    },
+    {
+      "p": 0.49,
+      "differentPixels": 29
+    },
+    {
+      "p": 0.635,
+      "differentPixels": 0
+    },
+    {
+      "p": 0.76,
+      "differentPixels": 0
+    },
+    {
+      "p": 0.99,
+      "differentPixels": 0
+    },
+    {
+      "p": 0,
+      "reverseDifferentPixels": 0
+    }
+  ],
+  "errors": []
+}

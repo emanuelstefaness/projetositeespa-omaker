@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<!-- Ilustrações técnicas dos cards da hélice (1600×1000). Render: node work/case-art/render.mjs -->
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>body{margin:0;background:#333}svg{display:block;margin:0 0 20px}</style></head>
+<body>
+<script>
+const NS='http://www.w3.org/2000/svg',NAVY='#063a70',LIME='#a1f01f',INK='#0b2a4d',PAPER='#eceee8';
+const W=1600,H=1000;
+function svg(id){const s=document.createElementNS(NS,'svg');s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.setAttribute('width',W);s.setAttribute('height',H);s.id=id;document.body.append(s);
+ s.innerHTML=`<defs>
+  <radialGradient id="${id}-bg" cx="62%" cy="38%" r="75%"><stop offset="0" stop-color="#f6f7f3"/><stop offset="1" stop-color="#dfe3dc"/></radialGradient>
+  <pattern id="${id}-grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M40 0H0V40" fill="none" stroke="${NAVY}" stroke-opacity=".07"/></pattern>
+  <pattern id="${id}-layers" width="12" height="9" patternUnits="userSpaceOnUse"><path d="M0 8.5H12" stroke="${NAVY}" stroke-opacity=".22" stroke-width="1.2"/></pattern>
+ </defs>
+ <rect width="${W}" height="${H}" fill="url(#${id}-bg)"/><rect width="${W}" height="${H}" fill="url(#${id}-grid)"/>`;
+ return s;}
+const add=(s,html)=>s.insertAdjacentHTML('beforeend',html);
+const txt=(x,y,t,o={})=>`<text x="${x}" y="${y}" font-family="Manrope,DM Sans,sans-serif" font-size="${o.size||22}" font-weight="${o.w||600}" letter-spacing="${o.ls||'.12em'}" fill="${o.fill||NAVY}" text-anchor="${o.anchor||'start'}" opacity="${o.op||1}">${t}</text>`;
+const tube=(d,w,fill='#f7f8f4')=>`<path d="${d}" fill="none" stroke="${NAVY}" stroke-width="${w+7}" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${fill}" stroke-width="${w}" stroke-linecap="round"/>`;
+const dim=(x1,y1,x2,y2,label,vertical)=>{const tick=vertical?`M${x1-12} ${y1}H${x1+12}M${x2-12} ${y2}H${x2+12}`:`M${x1} ${y1-12}V${y1+12}M${x2} ${y2-12}V${y2+12}`;
+ return `<path d="M${x1} ${y1}L${x2} ${y2}${tick}" stroke="${NAVY}" stroke-width="2" opacity=".55"/>`+(vertical?`<text transform="translate(${x1+30} ${(y1+y2)/2}) rotate(90)" font-family="Manrope,sans-serif" font-size="20" font-weight="600" letter-spacing=".1em" fill="${NAVY}" opacity=".6" text-anchor="middle">${label}</text>`:txt((x1+x2)/2,y1-20,label,{size:20,anchor:'middle',op:.6}));};
+const sheet=(s,code,title)=>add(s,txt(90,105,code,{size:20,op:.75})+txt(90,138,title,{size:18,w:500,op:.55}));
+
+/* 01 — crânio para planejamento cirúrgico */
+{const s=svg('a1');sheet(s,'CTP / ESPAÇO MAKER — MC-01','MODELO CIRÚRGICO · CRÂNIO · ESC. 1:1');
+ const skull='M770 350C748 225 862 118 1022 116C1207 114 1327 232 1324 374C1322 457 1290 517 1240 547L1152 587C1122 602 1102 602 1090 592L1080 642C1076 682 1070 708 1052 724C992 742 882 744 824 730C802 724 794 708 798 692L802 652C792 642 784 627 786 608L778 562C760 542 750 514 754 490C744 472 742 452 754 434C762 412 776 394 770 350Z';
+ add(s,`<clipPath id="a1c"><path d="${skull}"/></clipPath>
+  <path d="${skull}" fill="#f7f8f4"/><rect width="1600" height="1000" fill="url(#a1-layers)" clip-path="url(#a1c)"/>
+  <path d="${skull}" fill="none" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round"/>
+  <ellipse cx="858" cy="402" rx="54" ry="47" fill="#e3e7e0" stroke="${NAVY}" stroke-width="4"/>
+  <path d="M786 452C808 474 812 512 796 538C780 522 774 482 786 452Z" fill="#e3e7e0" stroke="${NAVY}" stroke-width="4"/>
+  <path d="M902 474C962 462 1042 472 1094 504" fill="none" stroke="${NAVY}" stroke-width="4"/>
+  <path d="M905 140C962 258 1002 300 1104 322M1130 160C1100 250 1150 330 1250 380" fill="none" stroke="${NAVY}" stroke-width="2.5" stroke-dasharray="10 9" opacity=".6"/>
+  <circle cx="1094" cy="566" r="20" fill="none" stroke="${NAVY}" stroke-width="4"/>
+  ${Array.from({length:7},(_,i)=>`<path d="M${806+i*15} 606V630M${810+i*15} 656V680" stroke="${NAVY}" stroke-width="5" stroke-linecap="round"/>`).join('')}
+  <path d="M802 640H920" stroke="${NAVY}" stroke-width="3"/>
+  <circle cx="852" cy="600" r="50" fill="${LIME}" fill-opacity=".35" stroke="${LIME}" stroke-width="5" stroke-dasharray="12 8"/>
+  <path d="M806 590L690 500H390" fill="none" stroke="${NAVY}" stroke-width="2.5"/>${txt(390,484,'ÁREA DO TUMOR · PALATO',{size:20})}
+  <rect x="700" y="760" width="760" height="26" rx="8" fill="#d5dad2" stroke="${NAVY}" stroke-width="4"/>
+  <path d="M740 746H1420" stroke="${LIME}" stroke-width="6" stroke-linecap="round"/>
+  ${dim(1420,116,1420,742,'182 mm',true)}${dim(770,860,1324,860,'198 mm')}`);}
+
+/* 02 — punho com fratura do rádio distal */
+{const s=svg('a2');sheet(s,'CTP / ESPAÇO MAKER — MC-09','MODELO CIRÚRGICO · PUNHO · ESC. 1:1');
+ const bones=[ ['M610 860C730 740 860 610 970 500',74],['M740 900C860 780 990 640 1100 530',54],
+  ['M1080 300L1030 95',30],['M1140 285L1135 70',32],['M1198 292L1245 86',30],['M1246 322L1336 150',27],['M1040 350L930 205',34] ];
+ add(s,bones.map(([d,w])=>tube(d,w)).join(''));
+ const carp=[[1012,452],[1066,432],[1122,422],[1178,436],[1050,376],[1108,360],[1166,364],[1224,392]];
+ add(s,carp.map(([x,y],i)=>`<ellipse cx="${x}" cy="${y}" rx="${30+(i%3)*4}" ry="${26+(i%2)*5}" transform="rotate(${-30+i*9} ${x} ${y})" fill="#f7f8f4" stroke="${NAVY}" stroke-width="4"/>`).join(''));
+ add(s,`<path d="M902 540L930 560L916 586L948 606L934 628" fill="none" stroke="${LIME}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="926" cy="585" r="76" fill="none" stroke="${LIME}" stroke-width="4" stroke-dasharray="12 8"/>
+  <path d="M968 650L1060 790H1400" fill="none" stroke="${NAVY}" stroke-width="2.5"/>${txt(1060,774,'FRATURA DO RÁDIO DISTAL',{size:20})}
+  <g transform="translate(1330 560)"><circle r="78" fill="#f7f8f4" stroke="${NAVY}" stroke-width="4"/>
+   <path d="M0 -78A78 78 0 1 1 -74 -24" fill="none" stroke="${LIME}" stroke-width="12" stroke-linecap="round"/>
+   <path d="M0 0V-46M0 0L30 18" stroke="${NAVY}" stroke-width="6" stroke-linecap="round"/>${txt(0,128,'MENOS DE 5 H',{size:22,anchor:'middle'})}</g>
+  ${dim(560,120,560,880,'214 mm',true)}`);}
+
+/* 03 — rover contador de plântulas de soja */
+{const s=svg('a3');sheet(s,'CTP / ESPAÇO MAKER — RV-01','ROVER CONTADOR DE PLÂNTULAS · FAPA');
+ const ground=660;
+ const plant=(x,h,box)=>`<path d="M${x} ${ground}V${ground-h}" stroke="${NAVY}" stroke-width="5"/>
+  <path d="M${x} ${ground-h+8}C${x-44} ${ground-h-8} ${x-56} ${ground-h+26} ${x-10} ${ground-h+22}Z" fill="${LIME}" stroke="${NAVY}" stroke-width="3.5"/>
+  <path d="M${x} ${ground-h+8}C${x+44} ${ground-h-8} ${x+56} ${ground-h+26} ${x+10} ${ground-h+22}Z" fill="${LIME}" stroke="${NAVY}" stroke-width="3.5"/>
+  ${box?`<rect x="${x-62}" y="${ground-h-30}" width="124" height="${h+40}" fill="none" stroke="${NAVY}" stroke-width="3" stroke-dasharray="9 7"/>${txt(x-62,ground-h-42,box,{size:17,ls:'.06em'})}`:''}`;
+ const wheel=x=>`<circle cx="${x}" cy="560" r="96" fill="#f7f8f4" stroke="${NAVY}" stroke-width="7"/><circle cx="${x}" cy="560" r="78" fill="none" stroke="${NAVY}" stroke-width="2.5" stroke-dasharray="6 8" opacity=".6"/><circle cx="${x}" cy="560" r="24" fill="none" stroke="${NAVY}" stroke-width="6"/>
+   ${Array.from({length:6},(_,i)=>{const a=i*Math.PI/3+.3;return `<path d="M${x+Math.cos(a)*28} ${560+Math.sin(a)*28}L${x+Math.cos(a)*74} ${560+Math.sin(a)*74}" stroke="${NAVY}" stroke-width="5"/>`;}).join('')}`;
+ add(s,`<path d="M300 ${ground}H1580" stroke="${NAVY}" stroke-width="4"/>
+  <path d="M300 ${ground+20}H1580M300 ${ground+44}H1580" stroke="${NAVY}" stroke-width="2" stroke-dasharray="4 14" opacity=".4"/>
+  ${[360,470].map((x,i)=>plant(x,62+i*10,'')).join('')}
+  <path d="M1196 232L1250 ${ground}H1580Z" fill="${LIME}" fill-opacity=".13" stroke="${LIME}" stroke-width="3" stroke-dasharray="10 8"/>
+  ${plant(1340,72,'PLÂNTULA 0,98')}${plant(1490,62,'PLÂNTULA 0,97')}
+  <rect x="660" y="330" width="560" height="140" rx="26" fill="#f7f8f4" stroke="${NAVY}" stroke-width="6"/>
+  <rect x="660" y="330" width="560" height="140" rx="26" fill="url(#a3-layers)"/>
+  <rect x="730" y="360" width="150" height="78" rx="8" fill="#e3e7e0" stroke="${NAVY}" stroke-width="3.5"/>
+  ${Array.from({length:12},(_,i)=>`<circle cx="${744+i*11}" cy="372" r="3" fill="${LIME}"/>`).join('')}${txt(805,418,'RPi',{size:20,anchor:'middle',ls:'.05em'})}
+  <path d="M1170 330V250" stroke="${NAVY}" stroke-width="12" stroke-linecap="round"/>
+  <rect x="1110" y="186" width="130" height="64" rx="12" fill="#f7f8f4" stroke="${NAVY}" stroke-width="6"/>
+  <circle cx="1196" cy="226" r="19" fill="${LIME}" stroke="${NAVY}" stroke-width="5"/>
+  ${wheel(770)}${wheel(1110)}
+  <path d="M1150 186L1080 120H820" fill="none" stroke="${NAVY}" stroke-width="2.5"/>${txt(820,104,'CÂMERA + IA · 97,5% DE PRECISÃO',{size:20})}
+  ${dim(660,760,1220,760,'CHASSI COM PEÇAS IMPRESSAS EM 3D').replace(/y="740"/,'y="800"')}`);}
+
+/* 04 — maquete de edificação (isométrica) */
+{const s=svg('a4');sheet(s,'CTP / ESPAÇO MAKER — MQ-04','MAQUETE DE EDIFICAÇÃO · ESC. 1:200');
+ const c=Math.cos(Math.PI/6),sn=.5,O=[1070,640],U=1.0;
+ const P=(x,y,z)=>[O[0]+(x-y)*c*U,O[1]+(x+y)*sn*U-z*U];
+ const poly=(pts,fill,extra='')=>`<path d="M${pts.map(p=>p.join(' ')).join('L')}Z" fill="${fill}" stroke="${NAVY}" stroke-width="4" stroke-linejoin="round" ${extra}/>`;
+ const box=(x,y,z,w,d,h,floors)=>{
+  const top=[P(x,y,z+h),P(x+w,y,z+h),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+  const left=[P(x,y+d,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x,y+d,z+h)];
+  const right=[P(x+w,y,z),P(x+w,y+d,z),P(x+w,y+d,z+h),P(x+w,y,z+h)];
+  let out=poly(left,'#e6e9e2')+poly(right,'#d3d9d1')+poly(top,'#f7f8f4');
+  for(let f=1;f<floors;f++){const zz=z+h*f/floors;out+=`<path d="M${P(x,y+d,zz).join(' ')}L${P(x+w,y+d,zz).join(' ')}L${P(x+w,y,zz).join(' ')}" fill="none" stroke="${NAVY}" stroke-width="2" opacity=".55"/>`;
+   for(let k=1;k<6;k++){const a=P(x+w*k/6,y+d,zz-h/floors*.72),b=P(x+w*k/6,y+d,zz-h/floors*.25);out+=`<path d="M${a.join(' ')}L${b.join(' ')}" stroke="${NAVY}" stroke-width="5" opacity=".35"/>`;}}
+  return out;};
+ add(s,poly([P(-260,-240,0),P(300,-240,0),P(300,260,0),P(-260,260,0)],'#d9ddd6')+
+  poly([P(-260,260,0),P(300,260,0),P(300,260,-26),P(-260,260,-26)],'#c9cfc6')+poly([P(300,-240,0),P(300,260,0),P(300,260,-26),P(300,-240,-26)],'#bcc3ba')+
+  `<path d="M${P(-200,180,0).join(' ')}L${P(240,180,0).join(' ')}" stroke="${NAVY}" stroke-width="2" stroke-dasharray="10 8" opacity=".5"/>`+
+  box(-180,-160,0,280,190,120,3)+box(-60,-120,0,170,150,440,11)+
+  `<path d="M${P(25,-45,470).join(' ')}V${P(25,-45,470)[1]-120}" stroke="${NAVY}" stroke-width="8"/>`+
+  `<path d="M${P(-20,-90,446).join(' ')}L${P(70,-90,446).join(' ')}" stroke="${LIME}" stroke-width="8" stroke-linecap="round"/>`+
+  `<path d="M${P(25,-45,470)[0]-26} ${P(25,-45,470)[1]-120}h52l-14 30h-24z" fill="${NAVY}"/>`+
+  `<circle cx="${P(25,-45,440)[0]}" cy="${P(25,-45,440)[1]}" r="7" fill="${LIME}"/>`+
+  `<path d="M${P(110,-50,300).join(' ')}L1420 300H1500" fill="none" stroke="${NAVY}" stroke-width="2.5"/>`+txt(1360,285,'11 PAVIMENTOS',{size:20}));}
+
+/* 05 — software de gestão imobiliária */
+{const s=svg('a5');sheet(s,'CTP / ESPAÇO MAKER — SW-05','SISTEMA DE GESTÃO IMOBILIÁRIA');
+ const st=['#a1f01f','#3a93ae','#f0a01f','#8c64c1','#c9d1c7'];
+ let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+ const X=780,Y=110,Wd=760,Hd=560;
+ let ui=`<rect x="${X+10}" y="${Y+14}" width="${Wd}" height="${Hd}" rx="22" fill="${NAVY}" opacity=".15"/>
+  <rect x="${X}" y="${Y}" width="${Wd}" height="${Hd}" rx="22" fill="#f7f8f4" stroke="${NAVY}" stroke-width="5"/>
+  <path d="M${X} ${Y+60}H${X+Wd}" stroke="${NAVY}" stroke-width="3"/>
+  ${[0,1,2].map(i=>`<circle cx="${X+34+i*26}" cy="${Y+30}" r="8" fill="${i?'#c9d1c7':LIME}" stroke="${NAVY}" stroke-width="2"/>`).join('')}
+  <rect x="${X}" y="${Y+60}" width="150" height="${Hd-60}" fill="${NAVY}"/>
+  ${[0,1,2,3,4].map(i=>`<rect x="${X+26}" y="${Y+100+i*46}" width="${i?90:100}" height="12" rx="6" fill="${i?'#ffffff':LIME}" opacity="${i?.35:1}"/>`).join('')}
+  ${[0,1,2].map(i=>`<rect x="${X+180+i*180}" y="${Y+90}" width="160" height="80" rx="12" fill="#e6e9e2" stroke="${NAVY}" stroke-width="2.5"/>
+   <rect x="${X+198+i*180}" y="${Y+108}" width="60" height="10" rx="5" fill="${NAVY}" opacity=".45"/>
+   <rect x="${X+198+i*180}" y="${Y+130}" width="${[96,70,84][i]}" height="22" rx="6" fill="${[LIME,'#3a93ae','#f0a01f'][i]}"/>`).join('')}`;
+ for(let r=0;r<8;r++){ui+=`<text x="${X+190}" y="${Y+222+r*40}" font-family="Manrope,sans-serif" font-size="16" font-weight="700" fill="${NAVY}" opacity=".6">${String(16-r*2).padStart(2,'0')}</text>`;
+  for(let k=0;k<12;k++){const v=rnd(),col=v<.42?st[0]:v<.66?st[1]:v<.78?st[2]:v<.86?st[3]:st[4];ui+=`<rect x="${X+228+k*40}" y="${Y+204+r*40}" width="32" height="28" rx="5" fill="${col}" stroke="${NAVY}" stroke-width="1.6"/>`;}}
+ ui+=`<rect x="${X+222+5*40}" y="${Y+198+2*40}" width="44" height="40" rx="8" fill="none" stroke="${NAVY}" stroke-width="4"/>`;
+ // torre em elevação à esquerda, ligada ao andar selecionado
+ let tw='';const TX=440,TY=170,TW=220,FH=34;
+ tw+=`<path d="M${TX} ${TY}L${TX+TW/2} ${TY-60}L${TX+TW} ${TY}" fill="#f7f8f4" stroke="${NAVY}" stroke-width="4" stroke-linejoin="round"/>`;
+ for(let f=0;f<14;f++){const y=TY+f*FH,hl=f===4;tw+=`<rect x="${TX}" y="${y}" width="${TW}" height="${FH}" fill="${hl?LIME:'#f7f8f4'}" stroke="${NAVY}" stroke-width="3"/>`;
+  for(let k=1;k<6;k++)tw+=`<path d="M${TX+k*TW/6} ${y+8}V${y+FH-8}" stroke="${NAVY}" stroke-width="3" opacity="${hl?.7:.3}"/>`;}
+ tw+=`<path d="M${TX+TW} ${TY+4*FH+FH/2}C${TX+TW+80} ${TY+4*FH+FH/2} ${X+120} ${Y+300} ${X+222+5*40} ${Y+198+2*40+20}" fill="none" stroke="${NAVY}" stroke-width="2.5" stroke-dasharray="8 6"/>`;
+ tw+=`<rect x="${TX-20}" y="${TY+14*FH}" width="${TW+40}" height="16" rx="5" fill="#d5dad2" stroke="${NAVY}" stroke-width="3"/>`;
+ add(s,ui+tw+txt(X,Y+Hd+50,'DISPONÍVEL · EM NEGOCIAÇÃO · RESERVADA · ALUGADA',{size:17,op:.6}));}
+
+/* 06 — tecnologia assistiva animal: cão com prótese de membro anterior */
+{const s=svg('a6');sheet(s,'CTP / ESPAÇO MAKER — TA-06','PRÓTESE CANINA · MEMBRO ANTERIOR · SOB MEDIDA');
+ const G=800;
+ const legs=[['M1012 560C1010 640 1018 720 1014 '+(G-14),40],['M668 560C650 620 676 700 656 '+(G-14),46],['M738 566C734 650 744 720 734 '+(G-14),42]];
+ add(s,`<path d="M300 ${G}H1500" stroke="${NAVY}" stroke-width="4"/><path d="M300 ${G+22}H1500" stroke="${NAVY}" stroke-width="2" stroke-dasharray="4 14" opacity=".4"/>
+  ${tube('M612 470C572 446 552 404 574 352',24)}
+  ${legs.map(([d,w])=>tube(d,w)).join('')}
+  ${[656,734,1014].map(x=>`<ellipse cx="${x+10}" cy="${G-12}" rx="34" ry="13" fill="#f7f8f4" stroke="${NAVY}" stroke-width="4"/>`).join('')}
+  <path d="M598 474C618 420 760 402 880 408C964 412 1030 418 1066 440C1100 460 1112 524 1092 562C1064 604 986 600 900 592C800 586 706 602 644 592C592 582 574 512 598 474Z" fill="#f7f8f4" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1030 452C1040 392 1074 332 1126 314C1168 300 1216 308 1242 334L1296 352C1328 360 1334 404 1304 414L1252 424C1222 450 1176 472 1116 492C1080 500 1046 486 1030 452Z" fill="#f7f8f4" stroke="${NAVY}" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M1132 322C1100 334 1092 392 1112 424C1138 414 1160 372 1164 330Z" fill="#e3e7e0" stroke="${NAVY}" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="1206" cy="346" r="9" fill="${NAVY}"/><circle cx="1318" cy="378" r="13" fill="${NAVY}"/>
+  ${tube('M1062 560L1066 652',44)}
+  <rect x="1036" y="640" width="64" height="74" rx="14" fill="${LIME}" fill-opacity=".55" stroke="${NAVY}" stroke-width="5"/>
+  <rect x="1036" y="640" width="64" height="74" rx="14" fill="url(#a6-layers)"/>
+  <path d="M1040 660H1096M1040 694H1096" stroke="${NAVY}" stroke-width="3"/>
+  <path d="M1068 714C1068 752 1080 782 1122 ${G-8}" fill="none" stroke="${NAVY}" stroke-width="20" stroke-linecap="round"/>
+  <path d="M1068 714C1068 752 1080 782 1122 ${G-8}" fill="none" stroke="${LIME}" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="1080" cy="718" r="112" fill="none" stroke="${LIME}" stroke-width="4" stroke-dasharray="12 8"/>
+  <path d="M1172 668L1260 560H1470" fill="none" stroke="${NAVY}" stroke-width="2.5"/>${txt(1260,544,'ENCAIXE IMPRESSO EM 3D',{size:20})}
+  <path d="M1124 ${G-30}L1250 ${G-120}H1470" fill="none" stroke="${NAVY}" stroke-width="2.5"/>${txt(1250,G-136,'LÂMINA FLEXÍVEL',{size:20})}
+`);}
+
+/* 07 — educação maker: placa programável, robô e blocos de código */
+{const s=svg('a7');sheet(s,'CTP / ESPAÇO MAKER — ED-07','OFICINA MAKER · ROBÓTICA E PROGRAMAÇÃO');
+ const heart=['01010','11111','11111','01110','00100'];
+ let b=`<rect x="330" y="290" width="380" height="300" rx="28" fill="#f7f8f4" stroke="${NAVY}" stroke-width="6"/>
+  <circle cx="380" cy="440" r="24" fill="#e3e7e0" stroke="${NAVY}" stroke-width="4"/>${txt(380,448,'A',{size:20,anchor:'middle',ls:'0'})}
+  <circle cx="660" cy="440" r="24" fill="#e3e7e0" stroke="${NAVY}" stroke-width="4"/>${txt(660,448,'B',{size:20,anchor:'middle',ls:'0'})}
+  ${Array.from({length:9},(_,i)=>`<rect x="${352+i*38}" y="556" width="${i%2?14:28}" height="34" fill="${i%2?'#e3e7e0':LIME}" stroke="${NAVY}" stroke-width="2.5"/>`).join('')}`;
+ heart.forEach((row,r)=>[...row].forEach((v,c)=>{b+=`<rect x="${440+c*34}" y="${344+r*34}" width="18" height="18" rx="4" fill="${v==='1'?LIME:'#e3e7e0'}" stroke="${NAVY}" stroke-width="2.5"/>`;}));
+ const wheel=x=>`<circle cx="${x}" cy="718" r="48" fill="#f7f8f4" stroke="${NAVY}" stroke-width="6"/><circle cx="${x}" cy="718" r="14" fill="none" stroke="${NAVY}" stroke-width="5"/>`;
+ const robot=`<path d="M300 766H1520" stroke="${NAVY}" stroke-width="4"/>
+  <rect x="780" y="604" width="300" height="86" rx="18" fill="#f7f8f4" stroke="${NAVY}" stroke-width="6"/><rect x="780" y="604" width="300" height="86" rx="18" fill="url(#a7-layers)"/>
+  <rect x="1080" y="612" width="54" height="66" rx="10" fill="#e3e7e0" stroke="${NAVY}" stroke-width="5"/>
+  <circle cx="1120" cy="632" r="12" fill="${LIME}" stroke="${NAVY}" stroke-width="4"/><circle cx="1120" cy="660" r="12" fill="${LIME}" stroke="${NAVY}" stroke-width="4"/>
+  <rect x="840" y="566" width="150" height="38" rx="8" fill="#e3e7e0" stroke="${NAVY}" stroke-width="4"/>
+  ${wheel(840)}${wheel(1030)}
+  <path d="M530 590C540 690 700 640 860 568" fill="none" stroke="${NAVY}" stroke-width="3" stroke-dasharray="9 7"/>
+  <path d="M1150 646h110" stroke="${LIME}" stroke-width="4" stroke-dasharray="6 10"/><path d="M1180 626h80M1180 666h80" stroke="${LIME}" stroke-width="3" stroke-dasharray="4 12" opacity=".7"/>`;
+ const blk=(x,y,w,label,fill,dark)=>`<path d="M${x} ${y}h30l8 10h24l8 -10h${w-70}a10 10 0 0 1 10 10v44a10 10 0 0 1 -10 10h${-(w-70)}l-8 10h-24l-8 -10h-30a10 10 0 0 1 -10 -10v-44a10 10 0 0 1 10 -10z" fill="${fill}" stroke="${NAVY}" stroke-width="4"/>${txt(x+18,y+41,label,{size:20,fill:fill===LIME?INK:NAVY,ls:'.06em'})}`;
+ const code=blk(1170,190,300,'AO INICIAR',LIME)+
+  `<path d="M1170 254h20v236h-20a10 10 0 0 1 -10 -10v-216a10 10 0 0 1 10 -10z" fill="#e3e7e0" stroke="${NAVY}" stroke-width="4"/>`+
+  blk(1170,254,320,'REPETIR 4 VEZES','#e3e7e0')+blk(1200,320,280,'ANDAR 20 cm','#f7f8f4')+blk(1200,386,280,'GIRAR 90°','#f7f8f4')+
+  `<path d="M1170 452h320a10 10 0 0 1 10 10v18a10 10 0 0 1 -10 10h-320z" fill="#e3e7e0" stroke="${NAVY}" stroke-width="4"/>`;
+ add(s,b+robot+code+`<path d="M1170 560L1100 520" stroke="${NAVY}" stroke-width="2.5" opacity="0"/>`+txt(1170,548,'PENSAMENTO COMPUTACIONAL',{size:18,op:.65}));}
+
+/* Versão escura (?dark): fundo navy e traço claro, usada desfocada nos cards das áreas. */
+if(location.search.includes('dark')){
+ const map={'#f6f7f3':'#16406a','#dfe3dc':'#061a30','#063a70':'#a9d4ff','#f7f8f4':'#10345a','#e3e7e0':'#18426c','#e6e9e2':'#18426c','#d3d9d1':'#0b2747','#d9ddd6':'#0d2b4c','#c9cfc6':'#0a2342','#bcc3ba':'#081d38','#d5dad2':'#143a61','#c9d1c7':'#2a4a6b'};
+ const re=new RegExp(Object.keys(map).join('|'),'gi');
+ document.querySelectorAll('svg').forEach(s=>{s.innerHTML=s.innerHTML.replace(re,m=>map[m.toLowerCase()]);});
+}
+</script>
+</body></html>

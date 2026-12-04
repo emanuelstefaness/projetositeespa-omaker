@@ -3,6 +3,5 @@
   "wheelReverse": true,
   "defaultSmoothingStops": true,
   "directUrl": true,
-  "errors": [],
-  "webglFallback": true
+  "errors": []
 }

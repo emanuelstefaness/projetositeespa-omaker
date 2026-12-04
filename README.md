@@ -87,3 +87,48 @@ node interaction-qa.mjs
 Os scripts aceitam `CHROME_PATH` apontando para um Chromium instalado e usam renderização por software. Não constituem uma medição de FPS em GPU física. Relatórios e capturas atuais: `qa/editorial/` e `qa/journey/`. Registro da rodada: `qa/VALIDACAO.md`.
 
 O cérebro participa do mesmo `Points` que conduz a experiência. A formação anatômica é interpolada na GPU e converge para as 432 trajetórias existentes antes da expansão verde. Essas trajetórias e os destinos posteriores permanecem iguais. Um buffer de coordenadas é reutilizado, sem sortear pontos nem reconstruir geometrias durante a rolagem.
+
+## Galeria helicoidal (desde 2026-12-04)
+
+A galeria depois do "ESPAÇO MAKER." é o carrossel helicoidal aprovado no laboratório `outputs/helice-maker-lab`. Os módulos estão copiados em `src/helix/`. A única mudança neles são os controles de revelação usados na passagem. O carrossel usa o mesmo renderer da narrativa, com cena e câmera próprias, e é montado e compilado em segundo plano 2,5 s depois da abertura.
+
+A passagem acontece nos primeiros 120 vh da galeria. Tudo nela depende só da rolagem: rolar para cima recompõe a palavra.
+
+1. As letras do título final são redesenhadas como partículas na mesma posição de tela.
+2. O texto do DOM some por baixo delas.
+3. As partículas se desfazem, giram em volta do eixo e descem por ele.
+4. O eixo nasce onde as letras chegam e acende com a chegada.
+5. O fundo passa do azul da narrativa para o navy do carrossel, com um clarão no eixo.
+6. A atmosfera e as trilhas aparecem, e os cards se abrem do eixo até a órbita.
+
+Depois da passagem vêm 75 vh por card e uma pausa de 30 vh no último.
+
+- Clicar no card em foco abre a área. Clicar em outro card, ou num ponto do trilho, leva até ele.
+- A qualidade adaptativa do laboratório (`?q=`, `?fps`) vale só enquanto a hélice está na tela.
+- Com movimento reduzido, ou sem WebGL, a galeria continua estática.
+- Os seis cards (`CASES` em `src/Gallery.tsx`) são as áreas do Espaço Maker: Fabricação Digital, AgroTech, Soluções Digitais, Tecnologia para Saúde, Tecnologia Assistiva Animal e Educação Maker. O card mostra a ilustração da área desfocada ao fundo, com o texto e o botão "Explorar" no centro (`cardTex` em `src/helix/cards.js`).
+- Cada área guarda os seus cases, mostrados no detalhe (provisório até a página da área). Os cases de saúde e o Rover vêm de notícias do CTP: [crânio 3D com o Hospital São Vicente](https://odoo.ctp.org.br/blog/noticias-2/espaco-maker-do-ctp-e-hospital-sao-vicente-de-paulo-fazem-parceria-para-realizar-cirurgias-oncologicas-9), [maquete de punho em menos de 5 h](https://odoo.ctp.org.br/blog/noticias-2/visita-do-cilla-tech-park-a-clinica-escola-da-unicentro-resulta-em-producao-de-maquete-3d-para-cirurgia-em-menos-de-5h-13) e [Rover da FAPA/Agrária](https://odoo.ctp.org.br/blog/noticias-2/equipe-do-espaco-maker-do-ctp-entrega-rover-tecnologico-de-analise-de-soja-para-pesquisadores-da-fapa-agraria-5). Maquetes, software, assistiva animal e educação descrevem serviços, sem números.
+- Imagens: ilustrações técnicas em `work/case-art/arte.html` (7 pranchas). `node work/case-art/render.mjs` gera as versões clara e escura em `work/case-art/out/`. As escuras viram `public/areas/area-0N.webp` (fundo dos cards; ordem das pranchas 4, 3, 5, 1, 6, 7) e as claras viram `public/cases/case-0N.webp` (cases). Trocar por fotos oficiais do CTP quando chegarem.
+
+Verificação, com o servidor iniciado:
+
+```powershell
+node helix-qa.mjs
+```
+
+```powershell
+node helix-click-qa.mjs
+```
+
+`helix-qa.mjs` captura a passagem e os estudos em `qa/helix/` (`W=390 H=844 TAG=mobile` para celular). `helix-click-qa.mjs` verifica "Pular experiência", o clique no card, o trilho, o detalhe do estudo e o Esc.
+
+## Caderno da área (jornal futurista)
+
+Clicar no card ativo da hélice (ou em "Explorar área ↗") faz a câmera entrar no card. O card vira o caderno da área, portado do laboratório `helice-maker-lab`, e a URL muda para `/areas/<id>`. Voltar, Escape e o botão do navegador fazem o caminho inverso, até o mesmo card.
+
+- Arquivos:
+  - `src/journal/` tem o caderno (`journal.js`, `journal.css`), o conteúdo das áreas (`areas.js`) e os estados da entrada (`experience.js`);
+  - em `src/helix/carousel.js` ficam `openCard`, `setCard` e `closeCard`.
+- O modo estático (movimento reduzido ou sem WebGL) continua usando a página antiga, `src/AreaPage.tsx`. Links diretos também.
+- QA: `node jornal-qa.mjs`, com o servidor em 5173. As capturas ficam em `qa-jornal/`.
+- Cópia dos arquivos anteriores: `.backup-jornal/`.

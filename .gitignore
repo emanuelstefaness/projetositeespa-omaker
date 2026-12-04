@@ -2,3 +2,12 @@ node_modules/
 dist/
 *.log
 *.tsbuildinfo
+
+.vercel
+.env*
+
+# cópias locais, capturas do QA do caderno e saídas geradas
+.backup-jornal/
+.claude/
+qa-jornal/
+work/case-art/out/

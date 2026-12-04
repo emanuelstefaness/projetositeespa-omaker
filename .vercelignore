@@ -1,0 +1,11 @@
+node_modules
+dist
+.backup-jornal
+.claude
+qa
+qa-jornal
+work
+*.log
+*-qa.mjs
+verify-gallery.mjs
+.env*

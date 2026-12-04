@@ -1,5 +1,6 @@
 import * as T from 'three';
-import {galleryIndex} from './Gallery';
+import {CASES,galleryPhase} from './Gallery';
+import type {Carousel} from './helix/carousel';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import {BRAND,COLOR_KEYS,visualTime,flowField} from './art-direction';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
@@ -17,7 +18,8 @@ export type SceneOptions = { fabricationEnd:number; reduced:boolean };
 export async function createScene(canvas:HTMLCanvasElement) {
   const anatomy=await loadAnatomy();
   const renderer = new T.WebGLRenderer({ canvas, antialias:true, alpha:true, powerPreference:'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth<700 ? 1.25 : 1.75));
+  const baseDpr=Math.min(devicePixelRatio, innerWidth<700 ? 1.25 : 1.75);
+  renderer.setPixelRatio(baseDpr);
   renderer.setClearColor(0xf2f1ed,0);
   renderer.outputColorSpace=T.SRGBColorSpace;
   renderer.toneMapping=T.ACESFilmicToneMapping;
@@ -141,20 +143,44 @@ export async function createScene(canvas:HTMLCanvasElement) {
   let accumulated=0;const drawingRanges=parts.map(part=>{const start=accumulated/totalEdges;accumulated+=part.source.length/6;return [start,accumulated/totalEdges];});
 
   let width=0,height=0,lastP=-1,disposed=false,lastRaw=0,lastOptions:SceneOptions={fabricationEnd:.88,reduced:false},loopRaf=0;
-  function resize(){width=canvas.clientWidth;height=canvas.clientHeight;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();lastP=-1;}
+  function resize(){width=canvas.clientWidth;height=canvas.clientHeight;renderer.setSize(width,height,false);camera.aspect=width/height;camera.updateProjectionMatrix();carousel?.resize(width,height);lastP=-1;}
+  // Helical gallery (src/helix): its own scene and camera on this renderer. Built and compiled in the background
+  // shortly after the opening, so the first frame of the passage does not stall.
+  let carousel:Carousel|null=null,carouselLoading=false;
+  function loadCarousel(){
+    if(carouselLoading||disposed)return;carouselLoading=true;
+    import('./helix/carousel.js').then(m=>m.createCarousel(renderer,CASES,baseDpr)).then(async created=>{
+      if(disposed){created.dispose();return;}
+      created.resize(width,height);await created.compile();if(disposed){created.dispose();return;}
+      carousel=created;lastP=-1;render(lastRaw,lastOptions);
+      if(new URLSearchParams(location.search).get('debug')==='1')Object.assign(window,{__helix:created});
+    }).catch(error=>console.warn('Hélice indisponível:',error));
+  }
+  const carouselTimer=setTimeout(loadCarousel,2500);
+  // The final title of the narrative becomes the particles that are drawn into the axis.
+  const finalTitle=(hold:boolean)=>{const el=canvas.closest('.stage')?.querySelector<HTMLElement>('.narrative h2');if(!el||!el.textContent?.includes('MAKER'))return null;return !hold||el.closest<HTMLElement>('.narrative')?.dataset.reading==='hold'?el:null;};
+  const PASSAGE_FROM=new T.Color(BRAND.blue),PASSAGE_TO=new T.Color('#03121c');
   const observer=new ResizeObserver(resize);observer.observe(canvas);resize();
   function render(raw:number,options:SceneOptions) {
     lastRaw=raw;lastOptions=options;
     const global=options.reduced?1:clamp(raw),p=visualTime(global),fabricationEnd=visualTime(options.fabricationEnd);
     if(lastP===raw || disposed)return;lastP=raw;
     if(raw>1){
-      const g=clamp(raw-1);world.visible=false;background.set(BRAND.blue).lerp(new T.Color(BRAND.ink),smooth(g,0,.18));(scene.fog as T.Fog).color.copy(background);
-      canvas.closest<HTMLElement>('.stage')?.style.setProperty('--scene-bg',background.getStyle());
-      camera.clearViewOffset();camera.position.set(0,0,12);camera.up.set(0,1,0);camera.lookAt(0,0,0);camera.fov=45;
-      camera.setViewOffset(width,height,-width*.20,0,width,height);camera.updateProjectionMatrix();
-      particles.gallery(smooth(g,0,.2),galleryIndex(g)*.25);renderer.render(scene,camera);
-      canvas.dataset.gallery=g.toFixed(4);canvas.dataset.drawcalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);return;
+      const g=clamp(raw-1),phase=galleryPhase(g),stage=canvas.closest<HTMLElement>('.stage');
+      world.visible=false;canvas.dataset.gallery=g.toFixed(4);canvas.dataset.transition=phase.transition.toFixed(4);
+      if(!carousel){
+        // Not built yet (direct link or a very fast skip): hold the final colour of the narrative.
+        loadCarousel();background.set(BRAND.blue);(scene.fog as T.Fog).color.copy(background);stage?.style.setProperty('--scene-bg',background.getStyle());
+        renderer.render(scene,camera);canvas.dataset.helix='loading';return;
+      }
+      if(phase.transition<1)carousel.prepareWord(finalTitle(false),canvas.getBoundingClientRect());
+      const state=carousel.render(phase.transition,phase.index);
+      stage?.style.setProperty('--scene-bg',background.copy(PASSAGE_FROM).lerp(PASSAGE_TO,smooth(phase.transition,.05,.55)).getStyle());
+      canvas.dataset.helix='ready';canvas.dataset.active=String(state.active);canvas.dataset.position=state.s.toFixed(3);canvas.dataset.tier=state.tier;
+      canvas.dataset.drawcalls=String(renderer.info.render.calls);canvas.dataset.triangles=String(renderer.info.render.triangles);return;
     }
+    carousel?.leave();
+    if(raw>=.9){loadCarousel();if(carousel&&raw>=.985)carousel.prepareWord(finalTitle(true),canvas.getBoundingClientRect());}
     canvas.dataset.gallery='0';
     const mobile=width<700,dark=atmosphere(p);
     const stop=Math.max(1,colorStops.findIndex(k=>k.p>=global));
@@ -268,11 +294,15 @@ export async function createScene(canvas:HTMLCanvasElement) {
   // The brain is alive while it is on screen: redraw on the clock only then.
   function loop(now:number){
     loopRaf=requestAnimationFrame(loop);
-    if(disposed||document.hidden||lastOptions.reduced||(lastRaw>=.128&&lastRaw<=1))return;
+    if(disposed||paused||document.hidden||lastOptions.reduced||(lastRaw>=.128&&lastRaw<=1))return;
     particles.setTime(now/1000);lastP=-1;render(lastRaw,lastOptions);
   }
+  let paused=false;   // página de área aberta por cima: nada de redesenhar no relógio
   loopRaf=requestAnimationFrame(loop);
   function invalidate(){lastP=-1;}
-  function dispose(){disposed=true;cancelAnimationFrame(loopRaf);observer.disconnect();particles.dispose();const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>(),textures=new Set<T.Texture>();scene.traverse(o=>{const obj=o as T.Mesh;if(obj.geometry)geometries.add(obj.geometry);if(obj.material)(Array.isArray(obj.material)?obj.material:[obj.material]).forEach(m=>materials.add(m));});materials.forEach(m=>{Object.values(m).forEach(v=>{if(v instanceof T.Texture)textures.add(v);});m.dispose();});geometries.forEach(g=>g.dispose());textures.forEach(t=>t.dispose());environment.dispose();renderer.dispose();}
-  return {render,invalidate,dispose};
+  function dispose(){disposed=true;clearTimeout(carouselTimer);carousel?.dispose();carousel=null;cancelAnimationFrame(loopRaf);observer.disconnect();particles.dispose();const geometries=new Set<T.BufferGeometry>(),materials=new Set<T.Material>(),textures=new Set<T.Texture>();scene.traverse(o=>{const obj=o as T.Mesh;if(obj.geometry)geometries.add(obj.geometry);if(obj.material)(Array.isArray(obj.material)?obj.material:[obj.material]).forEach(m=>materials.add(m));});materials.forEach(m=>{Object.values(m).forEach(v=>{if(v instanceof T.Texture)textures.add(v);});m.dispose();});geometries.forEach(g=>g.dispose());textures.forEach(t=>t.dispose());environment.dispose();renderer.dispose();}
+  const gallery={pick:(x:number,y:number)=>carousel?.pick(x,y)??null,hover:(i:number|null)=>carousel?.hover(i),pointer:(x:number,y:number)=>carousel?.pointer(x,y),
+    rect:(i:number)=>carousel?.rect(i)??null,
+    openCard:(i:number)=>carousel?.openCard(i)??null,setCard:(u:number,h:boolean)=>carousel?.setCard(u,h),closeCard:()=>carousel?.closeCard(),redraw:()=>{lastP=-1;render(lastRaw,lastOptions);},pause:(on:boolean)=>{paused=on;if(!on){lastP=-1;render(lastRaw,lastOptions);}}};
+  return {render,invalidate,dispose,gallery};
 }

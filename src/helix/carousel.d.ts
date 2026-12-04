@@ -1,0 +1,20 @@
+import type * as T from 'three';
+export type CarouselCase = { title: string; sub?: string; category?: string; image: string };
+export type Carousel = {
+  scene: T.Scene; camera: T.PerspectiveCamera;
+  readonly position: number;
+  resize(width: number, height: number): void;
+  render(transition: number, index: number): { active: number; s: number; tier: string };
+  pick(clientX: number, clientY: number): number | null;
+  rect(index: number): { left: number; right: number; top: number; bottom: number } | null;
+  prepareWord(h2: Element | null, frame: DOMRect): void;
+  hover(index: number | null): void;
+  pointer(x: number, y: number): void;
+  leave(): void;
+  openCard(index: number): HTMLCanvasElement | null;
+  setCard(u: number, html: boolean): void;
+  closeCard(): void;
+  compile(): Promise<void>;
+  dispose(): void;
+};
+export function createCarousel(renderer: T.WebGLRenderer, cases: CarouselCase[], baseDpr: number): Promise<Carousel>;

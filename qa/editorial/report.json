@@ -1,0 +1,1184 @@
+{
+  "desktopFrames": [
+    {
+      "p": 0,
+      "phase": 1,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "DO MUNDO DAS IDEIAS AO MUNDO REAL\n\nTudo o que\nexiste um dia\nfoi apenas\numa ideia.\n\nO começo de toda transformação.",
+      "theme": "stage theme-navy",
+      "rects": [
+        {
+          "x": 100.796875,
+          "y": 220,
+          "right": 326.484375,
+          "bottom": 232
+        },
+        {
+          "x": 100.796875,
+          "y": 247,
+          "right": 470.953125,
+          "bottom": 356
+        },
+        {
+          "x": 100.796875,
+          "y": 330.90625,
+          "right": 538.046875,
+          "bottom": 439.90625
+        },
+        {
+          "x": 100.796875,
+          "y": 414.8125,
+          "right": 445.0625,
+          "bottom": 523.8125
+        },
+        {
+          "x": 100.796875,
+          "y": 498.71875,
+          "right": 262.5625,
+          "bottom": 607.71875
+        },
+        {
+          "x": 262.5625,
+          "y": 498.71875,
+          "right": 439.15625,
+          "bottom": 607.71875
+        },
+        {
+          "x": 100.796875,
+          "y": 627.625,
+          "right": 292.453125,
+          "bottom": 643.625
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "0.0000,0.5000,12.0000",
+      "particles": "2.1800,1.3500,0.4500,1.9128,1.5997,0.4494,2.1164,1.2835,0.4509",
+      "calls": 16,
+      "triangles": 74684,
+      "build": 0,
+      "experiment": "exploring"
+    },
+    {
+      "p": 0.06,
+      "phase": 1,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "DO MUNDO DAS IDEIAS AO MUNDO REAL\n\nTudo o que\nexiste um dia\nfoi apenas\numa ideia.\n\nO começo de toda transformação.",
+      "theme": "stage theme-navy",
+      "rects": [
+        {
+          "x": 100.796875,
+          "y": 220,
+          "right": 326.484375,
+          "bottom": 232
+        },
+        {
+          "x": 100.796875,
+          "y": 247,
+          "right": 470.953125,
+          "bottom": 356
+        },
+        {
+          "x": 100.796875,
+          "y": 330.90625,
+          "right": 538.046875,
+          "bottom": 439.90625
+        },
+        {
+          "x": 100.796875,
+          "y": 414.8125,
+          "right": 445.0625,
+          "bottom": 523.8125
+        },
+        {
+          "x": 100.796875,
+          "y": 498.71875,
+          "right": 262.5625,
+          "bottom": 607.71875
+        },
+        {
+          "x": 262.5625,
+          "y": 498.71875,
+          "right": 439.15625,
+          "bottom": 607.71875
+        },
+        {
+          "x": 100.796875,
+          "y": 627.625,
+          "right": 292.453125,
+          "bottom": 643.625
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "2.2021,1.4005,5.9931",
+      "particles": "2.1323,1.4127,0.5092,1.9044,1.3637,0.2620,2.2375,1.1993,0.5892",
+      "calls": 8,
+      "triangles": 74612,
+      "build": 0,
+      "experiment": "exploring"
+    },
+    {
+      "p": 0.15,
+      "phase": 2,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "Mas ideias não\ntransformam o mundo\nenquanto permanecem\nna cabeça.",
+      "theme": "stage theme-lime",
+      "rects": [
+        {
+          "x": 115.1875,
+          "y": 209,
+          "right": 652.59375,
+          "bottom": 329
+        },
+        {
+          "x": 115.1875,
+          "y": 307.375,
+          "right": 932.0625,
+          "bottom": 427.375
+        },
+        {
+          "x": 115.1875,
+          "y": 405.75,
+          "right": 981.6875,
+          "bottom": 525.75
+        },
+        {
+          "x": 115.1875,
+          "y": 518.125,
+          "right": 516.125,
+          "bottom": 617.125
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "1.4622,1.8824,1.9739",
+      "particles": "2.1000,1.3500,0.4500,3.1424,1.3763,-0.1329,3.5583,1.3791,-0.5169",
+      "calls": 0,
+      "triangles": 0,
+      "build": 0,
+      "experiment": "exploring"
+    },
+    {
+      "p": 0.26,
+      "phase": 3,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "Para transformar o mundo,\n\nprimeiro é preciso\ndar forma ao\npensamento.",
+      "theme": "stage theme-paper",
+      "rects": [
+        {
+          "x": 93.59375,
+          "y": 233,
+          "right": 328.796875,
+          "bottom": 256
+        },
+        {
+          "x": 93.59375,
+          "y": 265.390625,
+          "right": 542.390625,
+          "bottom": 347.390625
+        },
+        {
+          "x": 93.59375,
+          "y": 329.5,
+          "right": 409.28125,
+          "bottom": 411.5
+        },
+        {
+          "x": 93.59375,
+          "y": 393.609375,
+          "right": 431.109375,
+          "bottom": 475.609375
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "13.7315,3.8987,-6.7762",
+      "particles": "12.0689,0.1990,-9.0911,12.0691,-0.1430,-9.4670,12.2892,-0.2136,-9.4407",
+      "calls": 13,
+      "triangles": 960,
+      "build": 0,
+      "experiment": "exploring"
+    },
+    {
+      "p": 0.36,
+      "phase": 4,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "É no primeiro traço que\n\na imaginação\ncomeça a se tornar\nprojeto.\n\nM—01 / ESTUDO DE UMA POSSIBILIDADE",
+      "theme": "stage theme-paper",
+      "rects": [
+        {
+          "x": 943.21875,
+          "y": 595.5625,
+          "right": 1100.828125,
+          "bottom": 617.5625
+        },
+        {
+          "x": 943.21875,
+          "y": 627.953125,
+          "right": 1167,
+          "bottom": 682.953125
+        },
+        {
+          "x": 943.21875,
+          "y": 674.703125,
+          "right": 1264.4375,
+          "bottom": 729.703125
+        },
+        {
+          "x": 943.21875,
+          "y": 721.453125,
+          "right": 1073.90625,
+          "bottom": 776.453125
+        },
+        {
+          "x": 943.21875,
+          "y": 798.203125,
+          "right": 1121.5625,
+          "bottom": 808.203125
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "11.8280,7.4652,-9.5907",
+      "particles": "12.0000,-0.9379,-8.6700,12.2161,-0.9380,-8.6700,12.4227,-0.9381,-8.6700",
+      "calls": 44,
+      "triangles": 960,
+      "build": 0,
+      "experiment": "exploring"
+    },
+    {
+      "p": 0.42,
+      "phase": 4,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "É no primeiro traço que\n\na imaginação\ncomeça a se tornar\nprojeto.\n\nM—01 / ESTUDO DE UMA POSSIBILIDADE",
+      "theme": "stage theme-paper",
+      "rects": [
+        {
+          "x": 943.21875,
+          "y": 595.5625,
+          "right": 1100.828125,
+          "bottom": 617.5625
+        },
+        {
+          "x": 943.21875,
+          "y": 627.953125,
+          "right": 1167,
+          "bottom": 682.953125
+        },
+        {
+          "x": 943.21875,
+          "y": 674.703125,
+          "right": 1264.4375,
+          "bottom": 729.703125
+        },
+        {
+          "x": 943.21875,
+          "y": 721.453125,
+          "right": 1073.90625,
+          "bottom": 776.453125
+        },
+        {
+          "x": 943.21875,
+          "y": 798.203125,
+          "right": 1121.5625,
+          "bottom": 808.203125
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "12.3188,6.5286,-8.9291",
+      "particles": "12.0000,-0.9379,-8.6700,12.2161,-0.9380,-8.6700,12.4227,-0.9381,-8.6700",
+      "calls": 44,
+      "triangles": 960,
+      "build": 0,
+      "experiment": "exploring"
+    },
+    {
+      "p": 0.49,
+      "phase": 5,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "O que era pensamento\nagora ocupa\n\nespaço.",
+      "theme": "stage theme-paper",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 250,
+          "right": 438.875,
+          "bottom": 299
+        },
+        {
+          "x": 86.390625,
+          "y": 300.390625,
+          "right": 280.5,
+          "bottom": 349.390625
+        },
+        {
+          "x": 86.390625,
+          "y": 342.78125,
+          "right": 637.625,
+          "bottom": 578.78125
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "14.8203,3.5157,-6.1369",
+      "particles": "12.0000,-0.5098,-8.4654,12.2161,-0.5170,-8.4696,12.4227,-0.5364,-8.4806",
+      "calls": 44,
+      "triangles": 960,
+      "build": 0,
+      "experiment": "exploring"
+    },
+    {
+      "p": 0.56,
+      "phase": 5,
+      "reading": "hold",
+      "opacity": 0.993413,
+      "text": "O que era pensamento\nagora ocupa\n\nespaço.",
+      "theme": "stage theme-paper",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 249.8419189453125,
+          "right": 438.875,
+          "bottom": 298.8419189453125
+        },
+        {
+          "x": 86.390625,
+          "y": 300.2325439453125,
+          "right": 280.5,
+          "bottom": 349.2325439453125
+        },
+        {
+          "x": 86.390625,
+          "y": 342.6231689453125,
+          "right": 637.625,
+          "bottom": 578.6231689453125
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "10.0840,2.4521,-5.0784",
+      "particles": "12.0000,-0.6698,-7.3702,12.2161,-0.6698,-7.3952,12.4227,-0.6698,-7.4626",
+      "calls": 44,
+      "triangles": 960,
+      "build": 0,
+      "experiment": "exploring"
+    },
+    {
+      "p": 0.6,
+      "phase": 6,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "PROTOTIPAR É DESCOBRIR\n\nExperimentar.\n\nUma possibilidade. Muitos caminhos.",
+      "theme": "stage theme-lime",
+      "rects": [
+        {
+          "x": 646.625,
+          "y": 360,
+          "right": 793.375,
+          "bottom": 372
+        },
+        {
+          "x": 258.609375,
+          "y": 371,
+          "right": 1181.375,
+          "bottom": 591
+        },
+        {
+          "x": 574.984375,
+          "y": 598.953125,
+          "right": 865.015625,
+          "bottom": 620.953125
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "11.8490,2.6824,-7.6146",
+      "particles": "12.7971,-0.3907,-8.3556,13.0132,-0.3907,-8.3806,13.2198,-0.3907,-8.4480",
+      "calls": 41,
+      "triangles": 1240,
+      "build": 0,
+      "experiment": "exploring"
+    },
+    {
+      "p": 0.635,
+      "phase": 6,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "PROTOTIPAR É DESCOBRIR\n\nTestar.\n\nConstruir também é fazer perguntas.",
+      "theme": "stage theme-lime",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 310,
+          "right": 233.140625,
+          "bottom": 322
+        },
+        {
+          "x": 86.390625,
+          "y": 329,
+          "right": 388.28125,
+          "bottom": 479
+        },
+        {
+          "x": 86.390625,
+          "y": 494,
+          "right": 341.484375,
+          "bottom": 514
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "20.2810,4.4414,-3.8944",
+      "particles": "15.2810,1.0114,-11.2644,15.4971,1.0114,-11.2895,15.7037,1.0114,-11.3569",
+      "calls": 44,
+      "triangles": 960,
+      "build": 0,
+      "experiment": "testing"
+    },
+    {
+      "p": 0.67,
+      "phase": 6,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "PROTOTIPAR É DESCOBRIR\n\nAprender.\n\nCada tentativa revela um próximo passo.",
+      "theme": "stage theme-lime",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 310,
+          "right": 233.140625,
+          "bottom": 322
+        },
+        {
+          "x": 86.390625,
+          "y": 329,
+          "right": 524.046875,
+          "bottom": 479
+        },
+        {
+          "x": 86.390625,
+          "y": 494,
+          "right": 368.640625,
+          "bottom": 514
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "22.9534,4.3855,-6.4363",
+      "particles": "17.9534,0.9555,-13.8063,18.1695,0.9555,-13.8313,18.3761,0.9555,-13.8988",
+      "calls": 44,
+      "triangles": 960,
+      "build": 0,
+      "experiment": "learning"
+    },
+    {
+      "p": 0.7,
+      "phase": 6,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "PROTOTIPAR É DESCOBRIR\n\nTransformar.\n\nA ideia evolui com o que descobrimos.",
+      "theme": "stage theme-lime",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 310,
+          "right": 233.140625,
+          "bottom": 322
+        },
+        {
+          "x": 86.390625,
+          "y": 329,
+          "right": 654.5,
+          "bottom": 479
+        },
+        {
+          "x": 86.390625,
+          "y": 494,
+          "right": 354.25,
+          "bottom": 514
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "26.3017,3.7923,-14.4068",
+      "particles": "23.3863,0.4420,-20.6403,23.6024,0.4420,-20.6653,23.8090,0.4420,-20.7327",
+      "calls": 48,
+      "triangles": 3014,
+      "build": 0,
+      "experiment": "refined"
+    },
+    {
+      "p": 0.76,
+      "phase": 7,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "Tecnologia para\ntransformar\npossibilidades\nem realidade.",
+      "theme": "stage theme-paper",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 212,
+          "right": 516.25,
+          "bottom": 300
+        },
+        {
+          "x": 86.390625,
+          "y": 284.5625,
+          "right": 411.078125,
+          "bottom": 372.5625
+        },
+        {
+          "x": 86.390625,
+          "y": 357.125,
+          "right": 475.625,
+          "bottom": 445.125
+        },
+        {
+          "x": 86.390625,
+          "y": 429.6875,
+          "right": 182.59375,
+          "bottom": 517.6875
+        },
+        {
+          "x": 182.59375,
+          "y": 429.6875,
+          "right": 447.53125,
+          "bottom": 517.6875
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "27.0000,2.5000,-19.8000",
+      "particles": "25.0000,0.2700,-22.9700,25.2161,0.2700,-22.9951,25.4227,0.2700,-23.0625",
+      "calls": 94,
+      "triangles": 9928,
+      "build": 0.3077,
+      "experiment": "refined"
+    },
+    {
+      "p": 0.83,
+      "phase": 7,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "Tecnologia para\ntransformar\npossibilidades\nem realidade.",
+      "theme": "stage theme-paper",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 212,
+          "right": 516.25,
+          "bottom": 300
+        },
+        {
+          "x": 86.390625,
+          "y": 284.5625,
+          "right": 411.078125,
+          "bottom": 372.5625
+        },
+        {
+          "x": 86.390625,
+          "y": 357.125,
+          "right": 475.625,
+          "bottom": 445.125
+        },
+        {
+          "x": 86.390625,
+          "y": 429.6875,
+          "right": 182.59375,
+          "bottom": 517.6875
+        },
+        {
+          "x": 182.59375,
+          "y": 429.6875,
+          "right": 447.53125,
+          "bottom": 517.6875
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "28.1389,3.8675,-17.7360",
+      "particles": "25.0000,0.2700,-22.9700,25.2161,0.2700,-22.9951,25.4227,0.2700,-23.0625",
+      "calls": 95,
+      "triangles": 9928,
+      "build": 0.6795,
+      "experiment": "refined"
+    },
+    {
+      "p": 0.895,
+      "phase": 8,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "O que antes existia\napenas na sua\nimaginação...",
+      "theme": "stage theme-paper",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 221,
+          "right": 634.203125,
+          "bottom": 316
+        },
+        {
+          "x": 86.390625,
+          "y": 298.40625,
+          "right": 502.78125,
+          "bottom": 393.40625
+        },
+        {
+          "x": 86.390625,
+          "y": 375.8125,
+          "right": 468.328125,
+          "bottom": 470.8125
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "29.1333,4.0828,-15.6679",
+      "particles": "24.9872,0.2700,-22.9701,25.2036,0.2700,-22.9924,25.4110,0.2700,-23.0573",
+      "calls": 94,
+      "triangles": 9928,
+      "build": 1,
+      "experiment": "refined"
+    },
+    {
+      "p": 0.93,
+      "phase": 8,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "Agora você\npode tocar.",
+      "theme": "stage theme-paper",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 306,
+          "right": 600.765625,
+          "bottom": 456
+        },
+        {
+          "x": 86.390625,
+          "y": 428.5625,
+          "right": 341.5625,
+          "bottom": 578.5625
+        },
+        {
+          "x": 341.5625,
+          "y": 428.5625,
+          "right": 599.796875,
+          "bottom": 578.5625
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "29.5410,4.4086,-14.5675",
+      "particles": "24.8976,0.2700,-22.9751,25.1151,0.2700,-22.9785,25.3273,0.2700,-23.0251",
+      "calls": 62,
+      "triangles": 9928,
+      "build": 1,
+      "experiment": "refined"
+    },
+    {
+      "p": 0.961,
+      "phase": 9,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "Entre imaginar\ne realizar,\nexiste um espaço.",
+      "theme": "stage theme-navy",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 278,
+          "right": 590.9375,
+          "bottom": 392
+        },
+        {
+          "x": 86.390625,
+          "y": 369.859375,
+          "right": 405.859375,
+          "bottom": 483.859375
+        },
+        {
+          "x": 86.390625,
+          "y": 461.71875,
+          "right": 435.921875,
+          "bottom": 575.71875
+        },
+        {
+          "x": 435.921875,
+          "y": 461.71875,
+          "right": 711.125,
+          "bottom": 575.71875
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "29.8337,4.6606,-13.7564",
+      "particles": "24.8337,0.2700,-22.9835,25.0511,0.2700,-22.9734,25.2658,0.2700,-23.0065",
+      "calls": 62,
+      "triangles": 9928,
+      "build": 1,
+      "experiment": "refined"
+    },
+    {
+      "p": 0.99,
+      "phase": 9,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "ENTRE IMAGINAR E REALIZAR\n\nESPAÇO\nMAKER.\n\nAqui, ideias ganham vida.\n\nCilla Tech Park / Fábrica de Prototipagem",
+      "theme": "stage theme-navy",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 230,
+          "right": 249.046875,
+          "bottom": 242
+        },
+        {
+          "x": 86.390625,
+          "y": 245,
+          "right": 552,
+          "bottom": 420
+        },
+        {
+          "x": 86.390625,
+          "y": 370.578125,
+          "right": 520.984375,
+          "bottom": 545.578125
+        },
+        {
+          "x": 86.390625,
+          "y": 551.15625,
+          "right": 349.796875,
+          "bottom": 582.15625
+        },
+        {
+          "x": 86.390625,
+          "y": 605.15625,
+          "right": 161.859375,
+          "bottom": 618.15625
+        },
+        {
+          "x": 173.859375,
+          "y": 605.15625,
+          "right": 178.1875,
+          "bottom": 618.15625
+        },
+        {
+          "x": 190.1875,
+          "y": 605.15625,
+          "right": 316.234375,
+          "bottom": 618.15625
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "29.9628,4.7698,-13.4010",
+      "particles": "24.8169,0.2700,-22.9864,25.0340,0.2700,-22.9726,25.2493,0.2700,-23.0023",
+      "calls": 62,
+      "triangles": 9928,
+      "build": 1,
+      "experiment": "refined"
+    },
+    {
+      "p": 1,
+      "phase": 9,
+      "reading": "hold",
+      "opacity": 1,
+      "text": "ENTRE IMAGINAR E REALIZAR\n\nESPAÇO\nMAKER.\n\nAqui, ideias ganham vida.\n\nCilla Tech Park / Fábrica de Prototipagem",
+      "theme": "stage theme-navy",
+      "rects": [
+        {
+          "x": 86.390625,
+          "y": 230,
+          "right": 249.046875,
+          "bottom": 242
+        },
+        {
+          "x": 86.390625,
+          "y": 245,
+          "right": 552,
+          "bottom": 420
+        },
+        {
+          "x": 86.390625,
+          "y": 370.578125,
+          "right": 520.984375,
+          "bottom": 545.578125
+        },
+        {
+          "x": 86.390625,
+          "y": 551.15625,
+          "right": 349.796875,
+          "bottom": 582.15625
+        },
+        {
+          "x": 86.390625,
+          "y": 605.15625,
+          "right": 161.859375,
+          "bottom": 618.15625
+        },
+        {
+          "x": 173.859375,
+          "y": 605.15625,
+          "right": 178.1875,
+          "bottom": 618.15625
+        },
+        {
+          "x": 190.1875,
+          "y": 605.15625,
+          "right": 316.234375,
+          "bottom": 618.15625
+        }
+      ],
+      "viewport": [
+        1440,
+        1000
+      ],
+      "overflow": false,
+      "camera": "30.0000,4.8000,-13.3000",
+      "particles": "24.8156,0.2700,-22.9866,25.0327,0.2700,-22.9726,25.2480,0.2700,-23.0019",
+      "calls": 62,
+      "triangles": 9928,
+      "build": 1,
+      "experiment": "refined"
+    }
+  ],
+  "additionalDesktopLayouts": [
+    {
+      "p": 0,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "DO MUNDO DAS IDEIAS AO MUNDO REAL\n\nTudo o que\nexiste um dia\nfoi apenas\numa ideia.\n\nO começo de toda transformação.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.15,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "Mas ideias não\ntransformam o mundo\nenquanto permanecem\nna cabeça.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.26,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "Para transformar o mundo,\n\nprimeiro é preciso\ndar forma ao\npensamento.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.36,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "É no primeiro traço que\n\na imaginação\ncomeça a se tornar\nprojeto.\n\nM—01 / ESTUDO DE UMA POSSIBILIDADE",
+      "reading": "hold"
+    },
+    {
+      "p": 0.49,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "O que era pensamento\nagora ocupa\n\nespaço.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.6,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "PROTOTIPAR É DESCOBRIR\n\nExperimentar.\n\nUma possibilidade. Muitos caminhos.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.635,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "PROTOTIPAR É DESCOBRIR\n\nTestar.\n\nConstruir também é fazer perguntas.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.67,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "PROTOTIPAR É DESCOBRIR\n\nAprender.\n\nCada tentativa revela um próximo passo.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.7,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "PROTOTIPAR É DESCOBRIR\n\nTransformar.\n\nA ideia evolui com o que descobrimos.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.83,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "Tecnologia para\ntransformar\npossibilidades\nem realidade.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.93,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "Agora você\npode tocar.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.961,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "Entre imaginar\ne realizar,\nexiste um espaço.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.99,
+      "viewport": [
+        1280,
+        800
+      ],
+      "text": "ENTRE IMAGINAR E REALIZAR\n\nESPAÇO\nMAKER.\n\nAqui, ideias ganham vida.\n\nCilla Tech Park / Fábrica de Prototipagem",
+      "reading": "hold"
+    },
+    {
+      "p": 0,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "DO MUNDO DAS IDEIAS AO MUNDO REAL\n\nTudo o que\nexiste um dia\nfoi apenas\numa ideia.\n\nO começo de toda transformação.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.15,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "Mas ideias não\ntransformam o mundo\nenquanto permanecem\nna cabeça.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.26,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "Para transformar o mundo,\n\nprimeiro é preciso\ndar forma ao\npensamento.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.36,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "É no primeiro traço que\n\na imaginação\ncomeça a se tornar\nprojeto.\n\nM—01 / ESTUDO DE UMA POSSIBILIDADE",
+      "reading": "hold"
+    },
+    {
+      "p": 0.49,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "O que era pensamento\nagora ocupa\n\nespaço.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.6,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "PROTOTIPAR É DESCOBRIR\n\nExperimentar.\n\nUma possibilidade. Muitos caminhos.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.635,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "PROTOTIPAR É DESCOBRIR\n\nTestar.\n\nConstruir também é fazer perguntas.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.67,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "PROTOTIPAR É DESCOBRIR\n\nAprender.\n\nCada tentativa revela um próximo passo.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.7,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "PROTOTIPAR É DESCOBRIR\n\nTransformar.\n\nA ideia evolui com o que descobrimos.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.83,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "Tecnologia para\ntransformar\npossibilidades\nem realidade.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.93,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "Agora você\npode tocar.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.961,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "Entre imaginar\ne realizar,\nexiste um espaço.",
+      "reading": "hold"
+    },
+    {
+      "p": 0.99,
+      "viewport": [
+        1920,
+        1080
+      ],
+      "text": "ENTRE IMAGINAR E REALIZAR\n\nESPAÇO\nMAKER.\n\nAqui, ideias ganham vida.\n\nCilla Tech Park / Fábrica de Prototipagem",
+      "reading": "hold"
+    }
+  ],
+  "reverseCoordinatesIdentical": true,
+  "reversePixels": [
+    {
+      "p": 0.99,
+      "differentPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "p": 0.76,
+      "differentPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "p": 0.635,
+      "differentPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "p": 0.49,
+      "differentPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "p": 0.26,
+      "differentPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "p": 0.06,
+      "differentPixels": 0,
+      "maxChannelDelta": 0
+    },
+    {
+      "p": 0,
+      "differentPixels": 0,
+      "maxChannelDelta": 0
+    }
+  ],
+  "slowNativeWheel": true,
+  "fastNativeWheel": true,
+  "errors": []
+}

@@ -61,7 +61,7 @@ export function installReadingScroll(section:HTMLElement){
  }
  function onWheel(event:WheelEvent){
   if(event.ctrlKey||event.metaKey||!event.cancelable||Math.abs(event.deltaX)>Math.abs(event.deltaY)||innerWidth<701)return;
-  if((event.target as Element)?.closest?.('.debug-panel,input,textarea,select,[contenteditable=true]'))return;
+  if((event.target as Element)?.closest?.('.debug-panel,.area-page,.jr,input,textarea,select,[contenteditable=true]'))return;
   const {start,range}=bounds(),delta=event.deltaY*(event.deltaMode===1?16:event.deltaMode===2?innerHeight:1);
   if(scrollToProgress(clamp((scrollY-start)/range))>=OPENING_END)return;
   if(!delta||scrollY<start||scrollY>start+range||(scrollY<=start&&delta<0)||(scrollY>=start+range&&delta>0))return;
